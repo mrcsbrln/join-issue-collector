@@ -24,8 +24,8 @@ export default function LegalNoticePage() {
           <h2 className="text-[27px] font-bold leading-[1.2]">Imprint</h2>
           <ul className="list-disc pl-6 flex flex-col gap-1">
             <li>Marcus Hartmann</li>
-            <li>Liegnitzer Str. 16</li>
-            <li>10999 Berlin, Germany</li>
+            <li>Chodowieckistr. 25</li>
+            <li>10405 Berlin, Germany</li>
           </ul>
           <div>
             <p className="text-[20px] font-bold leading-[1.2] mb-1">Contact</p>
