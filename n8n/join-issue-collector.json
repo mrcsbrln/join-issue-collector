@@ -166,7 +166,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://join-issue-collector.vercel.app/api/tasks",
+        "url": "https://JOIN_APP_DOMAIN/api/tasks",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -251,7 +251,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://join-issue-collector.vercel.app/api/tasks",
+        "url": "https://JOIN_APP_DOMAIN/api/tasks",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [

@@ -21,7 +21,7 @@ IMAP Trigger
        ├─ ≥ 10/Tag → Limit-Mail an Absender → E-Mail nach "zu bearbeiten" → Stop
        └─ < 10/Tag
             └─ Claude AI Node (Message Parser)
-                 └─ HTTP Request: POST https://join-ai.vercel.app/api/tasks
+                 └─ HTTP Request: POST https://JOIN_APP_DOMAIN/api/tasks
                       ├─ Erfolg → Zähler +1 → Bestätigungsmail → E-Mail nach "erledigt"
                       └─ Fehler → E-Mail nach "zu bearbeiten" → Fehler-Benachrichtigung
 ```
@@ -52,7 +52,7 @@ E-Mail Absender: {{ $json.from.value[0].address }}
 
 **HTTP Request Node (POST /api/tasks):**
 
-- URL: `https://join-ai.vercel.app/api/tasks`
+- URL: `https://JOIN_APP_DOMAIN/api/tasks`
 - Method: POST
 - Header: `x-api-key: {{ $env.JOIN_API_KEY }}`
 - Body (JSON):
