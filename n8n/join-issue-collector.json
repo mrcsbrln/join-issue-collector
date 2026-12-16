@@ -167,16 +167,15 @@
       "parameters": {
         "method": "GET",
         "url": "https://join-issue-collector.vercel.app/api/tasks",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "x-api-key",
-              "value": "7e0a3e0aa25636bf0ef9433ef51af0b57ef54f83083f4d72b8f91f8a591e1560"
-            }
-          ]
-        },
-        "options": {}
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Join API Key"
+        }
       }
     },
     {
@@ -256,10 +255,6 @@
         "headerParameters": {
           "parameters": [
             {
-              "name": "x-api-key",
-              "value": "7e0a3e0aa25636bf0ef9433ef51af0b57ef54f83083f4d72b8f91f8a591e1560"
-            },
-            {
               "name": "Content-Type",
               "value": "application/json"
             }
@@ -268,7 +263,9 @@
         "sendBody": true,
         "options": {},
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ title: $json.title, description: $json.description, category: $json.category, priority: $json.priority, due_date: $json.due_date, creator_email: $json.creator_email, subtasks: $json.subtasks }) }}"
+        "jsonBody": "={{ JSON.stringify({ title: $json.title, description: $json.description, category: $json.category, priority: $json.priority, due_date: $json.due_date, creator_email: $json.creator_email, subtasks: $json.subtasks }) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
@@ -278,7 +275,13 @@
       ],
       "id": "5dbd3d7f-f819-4235-af4f-0e9b2fa054d1",
       "name": "HTTP Post Request",
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Join API Key"
+        }
+      }
     },
     {
       "parameters": {
