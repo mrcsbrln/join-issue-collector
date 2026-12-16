@@ -76,8 +76,4 @@ Alle Tabellen haben RLS aktiviert: authentifizierte User haben vollen Zugriff (g
 
 ## Deployment
 
-- Hosting: eigener Hetzner-Server mit **Coolify** (Build über `Dockerfile`, `output: "standalone"`)
-- Datenbank/Auth: **Supabase Cloud** (bestehendes Projekt)
-- Push auf `main` → Coolify baut und deployt automatisch
-- `NEXT_PUBLIC_SUPABASE_URL` und `NEXT_PUBLIC_SUPABASE_ANON_KEY` müssen in Coolify als **Build-Variablen** gesetzt sein (werden ins Client-Bundle kompiliert)
-- Frische DB aufsetzen (falls nötig): `supabase/setup.sql` im Supabase SQL-Editor ausführen
+-Das Projekt ist über das Github Repo au Vercel deployed
