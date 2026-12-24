@@ -1,14 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_ROUTES = [
+// Exact matches only: a prefix check on "/" would make every route public.
+// The API routes check access themselves and answer with 401 instead of a redirect.
+const PUBLIC_ROUTES = new Set([
   "/",
   "/stakeholder",
   "/login",
   "/register",
   "/legal-notice",
   "/privacy-policy",
-];
+  "/opengraph-image",
+  "/api/tasks",
+  "/api/notify-status",
+]);
 
 export async function proxy(request: NextRequest) {
   const response = NextResponse.next({ request });
@@ -40,7 +45,7 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
   const pathname = request.nextUrl.pathname;
-  const isPublic = PUBLIC_ROUTES.some((r) => pathname.startsWith(r));
+  const isPublic = PUBLIC_ROUTES.has(pathname);
 
   if (!user && !isPublic) {
     return NextResponse.redirect(new URL("/login", request.url));
