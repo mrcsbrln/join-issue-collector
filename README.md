@@ -101,7 +101,7 @@ Creates a task in the Triage column. Secured via `x-api-key` header.
   "category": "Technical Task | User Story",
   "priority": "urgent | medium | low",
   "due_date": "YYYY-MM-DD | null",
-  "creator_email": "required"
+  "creator_email": "required (address or From header)"
 }
 ```
 

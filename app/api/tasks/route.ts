@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { extractReplyAddress } from "@/lib/autoReply";
 import { getDailyLimitStatus } from "@/lib/dailyLimit";
 
 interface TaskBody {
@@ -59,7 +60,7 @@ function buildTaskPayload(body: TaskBody) {
       : "medium",
     due_date: body.due_date?.trim() || null,
     status: "triage" as const,
-    creator_email: body.creator_email,
+    creator_email: extractReplyAddress(body.creator_email),
     creator_type: "external" as const,
   };
 }

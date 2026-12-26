@@ -60,6 +60,18 @@ describe("Loop Guard", () => {
   });
 });
 
+describe("Parse LLM Response", () => {
+  it("passes the whole From header on to the API", () => {
+    const from = '"<victim@example.com>" <ada@example.com>';
+    const code = getNode("Parse LLM Response").parameters.jsCode;
+    const [{ json }] = new Function("$input", "$", code)(
+      { first: () => ({ json: { text: '{"title":"Dark mode"}' } }) },
+      () => ({ first: () => ({ json: { from } }) }),
+    );
+    expect(json.creator_email).toBe(from);
+  });
+});
+
 describe("Automatic replies", () => {
   const mailNodes = nodes.filter(({ type }) => type.endsWith(".emailSend"));
 

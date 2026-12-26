@@ -102,6 +102,18 @@ describe("POST /api/tasks — response", () => {
 });
 
 describe("POST /api/tasks — payload normalization", () => {
+  it.each([
+    ["Ada <ada@example.com>", "ada@example.com"],
+    ['"<victim@example.com>" <ada@example.com>', "ada@example.com"],
+    ['"<v1@example.com,v2@example.com>" <ada@example.com>', "ada@example.com"],
+    ["Undisclosed:;", null],
+  ])("stores the sender of %s", async (from, expected) => {
+    await POST(makeRequest({ ...VALID_BODY, creator_email: from }, VALID_KEY));
+    expect(mockInsert.mock.calls[0][0]).toMatchObject({
+      creator_email: expected,
+    });
+  });
+
   it("normalizes 'technical task' category to 'Technical Task'", async () => {
     await POST(
       makeRequest({ ...VALID_BODY, category: "technical task" }, VALID_KEY),
