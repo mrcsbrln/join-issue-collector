@@ -1,7 +1,7 @@
 "use client";
 
 import { Contact } from "@/lib/types";
-import { getInitials } from "@/lib/utils";
+import { buildMailtoHref, getInitials } from "@/lib/utils";
 import { getSafeAvatarColor } from "@/components/ui/Avatar";
 
 function EditIcon() {
@@ -43,6 +43,8 @@ export default function ContactDetail({
   onEdit,
   onDelete,
 }: ContactDetailProps) {
+  const mailtoHref = buildMailtoHref(contact.email);
+
   return (
     <div className="flex flex-col gap-[21px]">
       <div className="flex gap-6 lg:gap-[54px] items-center">
@@ -86,12 +88,13 @@ export default function ContactDetail({
       <div className="flex flex-col gap-[22px] text-[16px]">
         <div className="flex flex-col gap-[15px]">
           <span className="font-bold text-black">Email</span>
-          <a
-            href={`mailto:${contact.email}`}
-            className="text-[#007cee] hover:underline"
-          >
-            {contact.email}
-          </a>
+          {mailtoHref ? (
+            <a href={mailtoHref} className="text-[#007cee] hover:underline">
+              {contact.email}
+            </a>
+          ) : (
+            <span className="text-black">{contact.email}</span>
+          )}
         </div>
         {contact.phone && (
           <div className="flex flex-col gap-[15px]">
