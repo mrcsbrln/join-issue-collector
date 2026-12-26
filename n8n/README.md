@@ -131,6 +131,21 @@ return [
 
 ---
 
+## Schutz vor Mail-Schleifen
+
+- **Loop Guard** (direkt nach dem IMAP-Trigger) verwirft Mails vom eigenen Postfach,
+  automatische Antworten (`Auto-Submitted`), Massenmails (`Precedence: bulk/junk/list`)
+  und Bounces (`Return-Path: <>`). Sie bleiben im Posteingang.
+- Vor jeder automatischen Mail fragt der Workflow `POST /api/auto-replies`. Nur bei
+  Status 200 geht eine Mail raus, und nur an die zurückgegebene Adresse (`recipient`).
+  Limits pro UTC-Tag: 10 Bestätigungen, 50 Limit-/Fehler-Mails, davon höchstens eine
+  pro Empfänger.
+
+Voraussetzung: Migration `supabase/migrations/005_auto_replies.sql` ist ausgeführt und
+die App deployt. Ohne beides verschickt der Workflow keine Antworten.
+
+---
+
 ## Setup-Schritte
 
 1. Workflows aus diesem Verzeichnis in n8n importieren

@@ -12,6 +12,7 @@ const PUBLIC_ROUTES = new Set([
   "/privacy-policy",
   "/opengraph-image",
   "/api/tasks",
+  "/api/auto-replies",
   "/api/notify-status",
 ]);
 

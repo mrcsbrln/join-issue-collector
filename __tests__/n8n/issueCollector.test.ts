@@ -1,0 +1,94 @@
+import workflow from "@/n8n/join-issue-collector.json";
+
+type Link = { node: string };
+type Mail = { from?: string; metadata?: Record<string, string> };
+
+const connections = workflow.connections as unknown as Record<
+  string,
+  { main?: Link[][] }
+>;
+const nodes = workflow.nodes as unknown as {
+  name: string;
+  type: string;
+  onError?: string;
+  parameters: Record<string, string>;
+}[];
+
+const getNode = (name: string) => nodes.find((node) => node.name === name)!;
+
+function getSources(target: string) {
+  return Object.entries(connections).flatMap(([name, { main = [] }]) =>
+    main.flatMap((links, output) =>
+      links.filter(({ node }) => node === target).map(() => ({ name, output })),
+    ),
+  );
+}
+
+function passesGuard(json: Mail) {
+  const run = new Function("$input", getNode("Loop Guard").parameters.jsCode);
+  return run({ all: () => [{ json }] }).length === 1;
+}
+
+describe("Loop Guard", () => {
+  const from = "Ada <ada@example.com>";
+
+  it("is the only node after the trigger", () => {
+    expect(connections["Email Trigger (IMAP)"].main).toEqual([
+      [{ node: "Loop Guard", type: "main", index: 0 }],
+    ]);
+  });
+
+  it.each<Mail>([
+    { from },
+    { from, metadata: { "return-path": "<ada@example.com>" } },
+    { from, metadata: { "auto-submitted": "No", precedence: "normal" } },
+  ])("passes %j", (mail) => {
+    expect(passesGuard(mail)).toBe(true);
+  });
+
+  it.each<Mail>([
+    { from: "Issue-Collector@marcus-hartmann.net" },
+    { from: '"<issue-collector@marcus-hartmann.net>" <ada@example.com>' },
+    { from, metadata: { "auto-submitted": "auto-replied" } },
+    { from, metadata: { "auto-submitted": "auto-generated; x=1" } },
+    { from, metadata: { precedence: "Bulk" } },
+    { from, metadata: { precedence: "junk" } },
+    { from, metadata: { precedence: "list" } },
+    { from, metadata: { "return-path": "<>" } },
+  ])("drops %j", (mail) => {
+    expect(passesGuard(mail)).toBe(false);
+  });
+});
+
+describe("Automatic replies", () => {
+  const mailNodes = nodes.filter(({ type }) => type.endsWith(".emailSend"));
+
+  it("covers the three mails", () => {
+    expect(mailNodes).toHaveLength(3);
+  });
+
+  it.each(mailNodes.map(({ name }) => name))(
+    "sends %s only to a claimed recipient",
+    (name) => {
+      const sources = getSources(name);
+      expect(sources).toHaveLength(1);
+      expect(sources[0].output).toBe(0);
+      const claim = getNode(sources[0].name);
+      expect(claim.parameters.url).toMatch(/\/api\/auto-replies$/);
+      expect(claim.onError).toBe("continueErrorOutput");
+      expect(getNode(name).parameters.toEmail).toBe(
+        "=<{{ $json.recipient }}>",
+      );
+    },
+  );
+
+  it.each([
+    ["Claim Limit Notice", "Move zu bearbeiten Limit"],
+    ["Claim Confirmation", "Move to Erledigt"],
+    ["Claim Error Notice", "Move zu bearbeiten"],
+  ])("still files the mail when %s is refused", (claim, move) => {
+    expect(connections[claim].main?.[1].map(({ node }) => node)).toEqual([
+      move,
+    ]);
+  });
+});

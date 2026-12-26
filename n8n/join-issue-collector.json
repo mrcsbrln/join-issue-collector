@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "jsCode": "const { ImapFlow } = require('imapflow');\nconst uid = $('Email Trigger (IMAP)').first().json.uid;\n\nconst client = new ImapFlow({\n  host: 'mail.your-server.de',\n  port: 993,\n  secure: true,\n  auth: {\n    user: 'issue-collector@marcus-hartmann.net',\n    pass: $vars['IMAP_PASSWORD']\n  },\n  logger: false\n});\n\nawait client.connect();\nawait client.mailboxOpen('INBOX');\nawait client.messageMove([uid], 'erledigt', { uid: true });\nawait client.logout();\n\nreturn $input.all();"
+        "jsCode": "const { ImapFlow } = require('imapflow');\nconst uid = $('Loop Guard').first().json.uid;\n\nconst client = new ImapFlow({\n  host: 'mail.your-server.de',\n  port: 993,\n  secure: true,\n  auth: {\n    user: 'issue-collector@marcus-hartmann.net',\n    pass: $vars['IMAP_PASSWORD']\n  },\n  logger: false\n});\n\nawait client.connect();\nawait client.mailboxOpen('INBOX');\nawait client.messageMove([uid], 'erledigt', { uid: true });\nawait client.logout();\n\nreturn $input.all();"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -17,7 +17,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const { ImapFlow } = require('imapflow');\nconst uid = $('Email Trigger (IMAP)').first().json.uid;\n\nconst client = new ImapFlow({\n  host: 'mail.your-server.de',\n  port: 993,\n  secure: true,\n  auth: {\n    user: 'issue-collector@marcus-hartmann.net',\n    pass: $vars['IMAP_PASSWORD']\n  },\n  logger: false\n});\n\nawait client.connect();\nawait client.mailboxOpen('INBOX');\nawait client.messageMove([uid], 'zu bearbeiten', { uid: true });\nawait client.logout();\n\nreturn $input.all();"
+        "jsCode": "const { ImapFlow } = require('imapflow');\nconst uid = $('Loop Guard').first().json.uid;\n\nconst client = new ImapFlow({\n  host: 'mail.your-server.de',\n  port: 993,\n  secure: true,\n  auth: {\n    user: 'issue-collector@marcus-hartmann.net',\n    pass: $vars['IMAP_PASSWORD']\n  },\n  logger: false\n});\n\nawait client.connect();\nawait client.mailboxOpen('INBOX');\nawait client.messageMove([uid], 'zu bearbeiten', { uid: true });\nawait client.logout();\n\nreturn $input.all();"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -31,7 +31,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const { ImapFlow } = require('imapflow');\nconst uid = $('Email Trigger (IMAP)').first().json.uid;\n\nconst client = new ImapFlow({\n  host: 'mail.your-server.de',\n  port: 993,\n  secure: true,\n  auth: {\n    user: 'issue-collector@marcus-hartmann.net',\n    pass: $vars['IMAP_PASSWORD']\n  },\n  logger: false\n});\n\nawait client.connect();\nawait client.mailboxOpen('INBOX');\nawait client.messageMove([uid], 'zu bearbeiten', { uid: true });\nawait client.logout();\n\nreturn $input.all();"
+        "jsCode": "const { ImapFlow } = require('imapflow');\nconst uid = $('Loop Guard').first().json.uid;\n\nconst client = new ImapFlow({\n  host: 'mail.your-server.de',\n  port: 993,\n  secure: true,\n  auth: {\n    user: 'issue-collector@marcus-hartmann.net',\n    pass: $vars['IMAP_PASSWORD']\n  },\n  logger: false\n});\n\nawait client.connect();\nawait client.mailboxOpen('INBOX');\nawait client.messageMove([uid], 'zu bearbeiten', { uid: true });\nawait client.logout();\n\nreturn $input.all();"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -46,7 +46,7 @@
     {
       "parameters": {
         "fromEmail": "issue-collector@marcus-hartmann.net",
-        "toEmail": "={{ $('Parse LLM Response').first().json.creator_email }}",
+        "toEmail": "=<{{ $json.recipient }}>",
         "subject": "Ihr Ticket wurde erstellt",
         "html": "=Vielen Dank für Ihre Nachricht!<br><br>Ihr Ticket \"{{ $('Parse LLM Response').first().json.title }}\" wurde erfolgreich erstellt und wird von unserem Team bearbeitet.<br><br>Das Join-Team",
         "options": {}
@@ -71,7 +71,7 @@
     {
       "parameters": {
         "fromEmail": "issue-collector@marcus-hartmann.net",
-        "toEmail": "={{ $('Parse LLM Response').first().json.creator_email }}",
+        "toEmail": "=<{{ $json.recipient }}>",
         "subject": "Fehler bei der Ticket-Erstellung",
         "html": "Vielen Dank für Ihre Nachricht.<br><br>Leider konnte Ihr Ticket nicht automatisch erstellt werden.<br>Unser Team wurde benachrichtigt und wird Ihre Anfrage manuell bearbeiten.<br><br>Das Join-Team",
         "options": {}
@@ -114,7 +114,7 @@
     {
       "parameters": {
         "fromEmail": "issue-collector@marcus-hartmann.net",
-        "toEmail": "={{ $('Email Trigger (IMAP)').first().json.from }}",
+        "toEmail": "=<{{ $json.recipient }}>",
         "subject": "Ihr Request konnte nicht bearbeitet werden",
         "emailFormat": "text",
         "text": "Vielen Dank für Ihre Nachricht.\n\nLeider wurde das Tageslimit von 10 Requests bereits erreicht.\nIhre E-Mail wird manuell von unserem Team geprüft.\n\nDas Join-Team",
@@ -215,7 +215,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=E-Mail Betreff: {{ $('Email Trigger (IMAP)').first().json.subject }}\nE-Mail Body: {{ $('Email Trigger (IMAP)').first().json.textPlain }}",
+        "text": "=E-Mail Betreff: {{ $('Loop Guard').first().json.subject }}\nE-Mail Body: {{ $('Loop Guard').first().json.textPlain }}",
         "messages": {
           "messageValues": [
             {
@@ -236,7 +236,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const output = $input.first().json;\nconst raw = output.text ?? output.output ?? output.response ?? JSON.stringify(output);\nconst jsonMatch = raw.match(/\\{[\\s\\S]*\\}/);\nif (!jsonMatch) throw new Error(\"No JSON found in LLM response\");\n\nconst parsed = JSON.parse(jsonMatch[0]);\n\nconst fromRaw = $('Email Trigger (IMAP)').first().json.from;\nconst creator_email = typeof fromRaw === 'string'\n  ? (fromRaw.match(/<(.+?)>/) || [null, fromRaw])[1]\n  : fromRaw?.value?.[0]?.address;\n\nreturn [{\n  json: {\n    title: parsed.title,\n    description: parsed.description ?? \"\",\n    category: parsed.category,\n    priority: parsed.priority,\n    due_date: parsed.due_date ?? null,\n    subtasks: Array.isArray(parsed.subtasks) ? parsed.subtasks : [],\n    creator_email\n  }\n}];"
+        "jsCode": "const output = $input.first().json;\nconst raw = output.text ?? output.output ?? output.response ?? JSON.stringify(output);\nconst jsonMatch = raw.match(/\\{[\\s\\S]*\\}/);\nif (!jsonMatch) throw new Error(\"No JSON found in LLM response\");\n\nconst parsed = JSON.parse(jsonMatch[0]);\n\nconst fromRaw = $('Loop Guard').first().json.from;\nconst creator_email = typeof fromRaw === 'string'\n  ? (fromRaw.match(/<(.+?)>/) || [null, fromRaw])[1]\n  : fromRaw?.value?.[0]?.address;\n\nreturn [{\n  json: {\n    title: parsed.title,\n    description: parsed.description ?? \"\",\n    category: parsed.category,\n    priority: parsed.priority,\n    due_date: parsed.due_date ?? null,\n    subtasks: Array.isArray(parsed.subtasks) ? parsed.subtasks : [],\n    creator_email\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -316,6 +316,100 @@
       ],
       "id": "b9b9605c-05ef-4d0b-a154-ac0a10646e10",
       "name": "If Success"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Drops mails that automatic replies could loop with: mails from this mailbox,\n// automatic replies, bulk mail and bounces.\nconst OWN_ADDRESS = 'issue-collector@marcus-hartmann.net';\n\nfunction isAutomatic({ from, metadata = {} }) {\n  const header = (name) => String(metadata[name] ?? '').trim().toLowerCase();\n  const autoSubmitted = header('auto-submitted').split(/[\\s;(]/)[0];\n  return JSON.stringify(from ?? '').toLowerCase().includes(OWN_ADDRESS)\n    || (autoSubmitted !== '' && autoSubmitted !== 'no')\n    || ['bulk', 'junk', 'list'].includes(header('precedence'))\n    || header('return-path') === '<>';\n}\n\nreturn $input.all().filter((item) => !isAutomatic(item.json));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -672,
+        592
+      ],
+      "id": "20bb86a9-343b-44fd-8183-7ab7115c43ac",
+      "name": "Loop Guard"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://join.marcus-hartmann.net/api/auto-replies",
+        "sendBody": true,
+        "options": {},
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ kind: 'notice', from: $('Loop Guard').first().json.from }) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -192,
+        272
+      ],
+      "id": "80bc8ecf-77f0-4a79-af4f-e473a3020df2",
+      "name": "Claim Limit Notice",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Join API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://join.marcus-hartmann.net/api/auto-replies",
+        "sendBody": true,
+        "options": {},
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ kind: 'confirmation', from: $('Loop Guard').first().json.from }) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        800,
+        432
+      ],
+      "id": "6e023653-f878-4717-afda-d2973b6f4975",
+      "name": "Claim Confirmation",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Join API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://join.marcus-hartmann.net/api/auto-replies",
+        "sendBody": true,
+        "options": {},
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ kind: 'notice', from: $('Loop Guard').first().json.from }) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        800,
+        752
+      ],
+      "id": "0bcad7cf-30b3-4f83-a3bb-3890d6d5f17d",
+      "name": "Claim Error Notice",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Join API Key"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -353,7 +447,7 @@
       "main": [
         [
           {
-            "node": "Limit Check",
+            "node": "Loop Guard",
             "type": "main",
             "index": 0
           }
@@ -397,7 +491,7 @@
       "main": [
         [
           {
-            "node": "Send an Email",
+            "node": "Claim Limit Notice",
             "type": "main",
             "index": 0
           }
@@ -448,6 +542,53 @@
       "main": [
         [
           {
+            "node": "Claim Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Claim Error Notice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Guard": {
+      "main": [
+        [
+          {
+            "node": "Limit Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Limit Notice": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Move zu bearbeiten Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Confirmation": {
+      "main": [
+        [
+          {
             "node": "Confirmation Mail1",
             "type": "main",
             "index": 0
@@ -455,7 +596,25 @@
         ],
         [
           {
+            "node": "Move to Erledigt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Error Notice": {
+      "main": [
+        [
+          {
             "node": "Error Mail1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Move zu bearbeiten",
             "type": "main",
             "index": 0
           }
