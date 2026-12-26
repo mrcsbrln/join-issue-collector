@@ -34,6 +34,14 @@ export function getAvatarColor(name: string): string {
   return AVATAR_COLORS[index];
 }
 
+// Stored colors are free text any session can write, and server-rendered style
+// values keep ";", so anything but a plain hex color could add CSS declarations.
+export function getSafeAvatarColor(name: string, color?: string): string {
+  return color && /^#[0-9A-Fa-f]{6}$/.test(color)
+    ? color
+    : getAvatarColor(name);
+}
+
 export function getInitials(name: string): string {
   const trimmed = name.trim();
   if (!trimmed) return "G";
@@ -50,7 +58,7 @@ export default function Avatar({
   filled = false,
   className = "",
 }: AvatarProps) {
-  const ringColor = color ?? getAvatarColor(name);
+  const ringColor = getSafeAvatarColor(name, color);
   const px = sizeMap[size];
   const borderPx = borderMap[size];
 

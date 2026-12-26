@@ -2,6 +2,7 @@
 
 import { Contact } from "@/lib/types";
 import { getInitials } from "@/lib/utils";
+import { getSafeAvatarColor } from "@/components/ui/Avatar";
 
 function PersonAddIcon() {
   return (
@@ -21,7 +22,9 @@ function ContactAvatar({ contact }: { contact: Contact }) {
   return (
     <div
       className="size-[42px] rounded-full flex items-center justify-center text-white text-[16px] font-medium shrink-0"
-      style={{ backgroundColor: contact.color }}
+      style={{
+        backgroundColor: getSafeAvatarColor(contact.name, contact.color),
+      }}
     >
       {getInitials(contact.name)}
     </div>

@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { Contact } from "@/lib/types";
 import { createClient } from "@/lib/supabase/client";
 import { randomAvatarColor, getInitials } from "@/lib/utils";
+import { getSafeAvatarColor } from "@/components/ui/Avatar";
 import JoinLogo from "@/components/ui/JoinLogo";
 
 interface FormValues {
@@ -219,7 +220,12 @@ export default function ContactFormModal({
                   {isEdit && contact ? (
                     <div
                       className="size-[120px] rounded-full flex items-center justify-center text-white text-[47px] font-medium border-[3px] border-white shadow-[0_0_2px_rgba(0,0,0,0.1)]"
-                      style={{ backgroundColor: contact.color }}
+                      style={{
+                        backgroundColor: getSafeAvatarColor(
+                          contact.name,
+                          contact.color,
+                        ),
+                      }}
                     >
                       {getInitials(contact.name)}
                     </div>
@@ -240,7 +246,12 @@ export default function ContactFormModal({
                 {isEdit && contact ? (
                   <div
                     className="hidden lg:flex absolute -left-[60px] top-1/2 -translate-y-1/2 size-[120px] rounded-full items-center justify-center text-white text-[47px] font-medium shrink-0 border-[3px] border-white shadow-[0_0_2px_rgba(0,0,0,0.1)]"
-                    style={{ backgroundColor: contact.color }}
+                    style={{
+                      backgroundColor: getSafeAvatarColor(
+                        contact.name,
+                        contact.color,
+                      ),
+                    }}
                   >
                     {getInitials(contact.name)}
                   </div>
