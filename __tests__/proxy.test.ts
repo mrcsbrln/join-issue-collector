@@ -50,6 +50,7 @@ describe("proxy without a session", () => {
     "/opengraph-image",
     "/api/tasks",
     "/api/auto-replies",
+    "/api/daily-limit",
     "/api/notify-status",
   ])("lets %s through", async (path) => {
     expect(await getRedirect(path)).toBeNull();

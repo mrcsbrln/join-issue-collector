@@ -1,21 +1,11 @@
-import { timingSafeEqual } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { hasValidApiKey } from "@/lib/apiKey";
 import {
   claimAutoReply,
   extractReplyAddress,
   isAutoReplyKind,
   type AutoReplyKind,
 } from "@/lib/autoReply";
-
-function hasValidApiKey(request: NextRequest): boolean {
-  const provided = Buffer.from(request.headers.get("x-api-key") ?? "");
-  const expected = Buffer.from(process.env.JOIN_API_KEY ?? "");
-  return (
-    expected.length > 0 &&
-    provided.length === expected.length &&
-    timingSafeEqual(provided, expected)
-  );
-}
 
 function refuse(error: string, status: number) {
   return NextResponse.json({ error }, { status });

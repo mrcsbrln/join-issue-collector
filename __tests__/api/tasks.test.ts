@@ -27,10 +27,12 @@ function makeRequest(body: unknown, apiKey?: string) {
 
 const mockSingle = jest.fn();
 const mockInsert = jest.fn();
+const mockRpc = jest.fn();
 
 jest.mock("@supabase/supabase-js", () => ({
   createClient: () => ({
     from: () => ({ insert: mockInsert }),
+    rpc: mockRpc,
   }),
 }));
 
@@ -43,6 +45,8 @@ beforeAll(() => {
 beforeEach(() => {
   mockSingle.mockReset();
   mockInsert.mockReset();
+  mockRpc.mockReset();
+  mockRpc.mockResolvedValue({ data: true, error: null });
   mockSingle.mockResolvedValue({ data: { id: "new-uuid-123" }, error: null });
   mockInsert.mockReturnValue({ select: () => ({ single: mockSingle }) });
 });
@@ -98,6 +102,25 @@ describe("POST /api/tasks — response", () => {
     });
     const res = await POST(makeRequest(VALID_BODY, VALID_KEY));
     expect(res.status).toBe(500);
+  });
+});
+
+describe("POST /api/tasks — daily limit", () => {
+  it.each([
+    [{ data: false, error: null }, 429],
+    [{ data: null, error: { message: "DB error" } }, 500],
+  ])("creates nothing for %j", async (result, status) => {
+    mockRpc.mockResolvedValue(result);
+    const res = await POST(makeRequest(VALID_BODY, VALID_KEY));
+    expect(res.status).toBe(status);
+    expect(mockInsert).not.toHaveBeenCalled();
+  });
+
+  it("counts the creation", async () => {
+    await POST(makeRequest(VALID_BODY, VALID_KEY));
+    expect(mockRpc).toHaveBeenCalledWith("claim_ticket_creation", {
+      p_limit: 10,
+    });
   });
 });
 

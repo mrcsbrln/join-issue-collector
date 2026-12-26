@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { hasValidApiKey } from "@/lib/apiKey";
 import { extractReplyAddress } from "@/lib/autoReply";
-import { getDailyLimitStatus } from "@/lib/dailyLimit";
+import { claimTicketCreation, getDailyLimitStatus } from "@/lib/dailyLimit";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 interface TaskBody {
   title: string;
@@ -11,28 +12,6 @@ interface TaskBody {
   due_date: string;
   creator_email: string;
   subtasks?: string[];
-}
-
-function getSupabaseAdmin() {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  );
-}
-
-function validateApiKey(request: NextRequest): boolean {
-  const provided = request.headers.get("x-api-key");
-  const expected = process.env.JOIN_API_KEY;
-  if (!provided || !expected) return false;
-  try {
-    const { timingSafeEqual } = require("crypto") as typeof import("crypto");
-    return (
-      provided.length === expected.length &&
-      timingSafeEqual(Buffer.from(provided), Buffer.from(expected))
-    );
-  } catch {
-    return false;
-  }
 }
 
 function parseBody(body: unknown): TaskBody {
@@ -65,8 +44,17 @@ function buildTaskPayload(body: TaskBody) {
   };
 }
 
+async function refuseOverLimit(): Promise<NextResponse | null> {
+  try {
+    if (await claimTicketCreation()) return null;
+    return NextResponse.json({ error: "Daily limit reached" }, { status: 429 });
+  } catch {
+    return NextResponse.json({ error: "Failed to count" }, { status: 500 });
+  }
+}
+
 export async function GET(request: NextRequest) {
-  if (!validateApiKey(request)) {
+  if (!hasValidApiKey(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
@@ -81,7 +69,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  if (!validateApiKey(request)) {
+  if (!hasValidApiKey(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   let body: TaskBody;
@@ -90,7 +78,9 @@ export async function POST(request: NextRequest) {
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 400 });
   }
-  const supabase = getSupabaseAdmin();
+  const refusal = await refuseOverLimit();
+  if (refusal) return refusal;
+  const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("tasks")
     .insert(buildTaskPayload(body))

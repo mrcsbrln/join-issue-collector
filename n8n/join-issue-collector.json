@@ -166,8 +166,8 @@
         432
       ],
       "parameters": {
-        "method": "GET",
-        "url": "https://join.marcus-hartmann.net/api/tasks",
+        "method": "POST",
+        "url": "https://join.marcus-hartmann.net/api/daily-limit",
         "options": {},
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth"
@@ -216,7 +216,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=E-Mail Betreff: {{ $('Loop Guard').first().json.subject }}\nE-Mail Body: {{ $('Loop Guard').first().json.textPlain }}",
+        "text": "=E-Mail Betreff: {{ ($('Loop Guard').first().json.subject ?? '').slice(0, 200) }}\nE-Mail Body: {{ ($('Loop Guard').first().json.textPlain ?? '').slice(0, 5000) }}",
         "messages": {
           "messageValues": [
             {

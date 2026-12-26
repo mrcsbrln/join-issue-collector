@@ -105,4 +105,10 @@ Creates a task in the Triage column. Secured via `x-api-key` header.
 }
 ```
 
-Response: `201 { "id": "uuid" }`
+Response: `201 { "id": "uuid" }`, or `429` if 10 tickets were created today (UTC).
+
+### `POST /api/daily-limit`
+
+Uses up one of the 10 daily slots. n8n calls it once per mail, before the AI call. Secured via `x-api-key` header.
+
+Response: `200 { "date": "YYYY-MM-DD", "count": 3, "limit": 10, "limitReached": false }`

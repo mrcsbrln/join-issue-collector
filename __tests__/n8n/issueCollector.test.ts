@@ -60,6 +60,27 @@ describe("Loop Guard", () => {
   });
 });
 
+describe("Daily limit", () => {
+  it("reserves a slot before the AI call", () => {
+    const { method, url } = getNode("Limit Check").parameters;
+    expect(method).toBe("POST");
+    expect(url).toMatch(/\/api\/daily-limit$/);
+    expect(getSources("If Limit")).toEqual([
+      { name: "Limit Check", output: 0 },
+    ]);
+    expect(getSources("Basic LLM Chain")).toContainEqual({
+      name: "If Limit",
+      output: 1,
+    });
+  });
+
+  it("caps the length of the prompt", () => {
+    const { text } = getNode("Basic LLM Chain").parameters;
+    expect(text).toContain(".slice(0, 200)");
+    expect(text).toContain(".slice(0, 5000)");
+  });
+});
+
 describe("Parse LLM Response", () => {
   it("passes the whole From header on to the API", () => {
     const from = '"<victim@example.com>" <ada@example.com>';

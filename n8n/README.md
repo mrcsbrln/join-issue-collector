@@ -119,25 +119,15 @@ kann Mails an beliebige Adressen auslösen. Deshalb nie `NEXT_PUBLIC_` davorsetz
 
 ## Tageszähler (Throttling)
 
-Optionen für den Tageszähler:
+Der Node „Limit Check“ ruft für jede Mail **vor** dem KI-Aufruf `POST /api/daily-limit`
+auf. Der Aufruf verbraucht einen von 10 Plätzen pro UTC-Tag, auch wenn später kein Ticket
+entsteht. Bei `limitReached: true` geht die Mail ohne KI-Aufruf an die manuelle Prüfung.
+`POST /api/tasks` lehnt zusätzlich mit 429 ab, sobald 10 Tickets angelegt sind.
 
-**Option A – n8n Static Data (einfach):**
+Betreff und Text werden für den Prompt auf 200 und 5000 Zeichen gekürzt.
 
-```javascript
-// In einem Code-Node:
-const staticData = $getWorkflowStaticData("global");
-const today = new Date().toISOString().split("T")[0];
-if (staticData.date !== today) {
-  staticData.date = today;
-  staticData.count = 0;
-}
-staticData.count += 1;
-return [
-  { json: { count: staticData.count, limitReached: staticData.count > 10 } },
-];
-```
-
-**Option B – Supabase direkt abfragen:** HTTP Request auf die Join-API.
+Voraussetzung: Migration `supabase/migrations/008_ticket_slots.sql` ist ausgeführt und die
+App deployt. Der Zähler liegt in `ticket_slots`, an die Board-User nicht herankommen.
 
 ---
 
