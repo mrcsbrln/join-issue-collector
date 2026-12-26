@@ -51,6 +51,7 @@ describe("proxy without a session", () => {
     "/api/tasks",
     "/api/auto-replies",
     "/api/daily-limit",
+    "/api/mails/move",
     "/api/notify-status",
   ])("lets %s through", async (path) => {
     expect(await getRedirect(path)).toBeNull();

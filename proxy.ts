@@ -14,6 +14,7 @@ const PUBLIC_ROUTES = new Set([
   "/api/tasks",
   "/api/auto-replies",
   "/api/daily-limit",
+  "/api/mails/move",
   "/api/notify-status",
 ]);
 

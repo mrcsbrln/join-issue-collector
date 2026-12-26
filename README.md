@@ -72,6 +72,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
 JOIN_API_KEY=
 N8N_STATUS_WEBHOOK_URL=
+IMAP_PASSWORD=
 ```
 
 ---
@@ -112,3 +113,13 @@ Response: `201 { "id": "uuid" }`, or `429` if 10 tickets were created today (UTC
 Uses up one of the 10 daily slots. n8n calls it once per mail, before the AI call. Secured via `x-api-key` header.
 
 Response: `200 { "date": "YYYY-MM-DD", "count": 3, "limit": 10, "limitReached": false }`
+
+### `POST /api/mails/move`
+
+Moves one mail of the collector mailbox from the inbox to `erledigt` or `zu bearbeiten`. Secured via `x-api-key` header. Needs `IMAP_PASSWORD`, and both folders must exist.
+
+```json
+{ "uid": 3, "folder": "erledigt | zu bearbeiten" }
+```
+
+Response: `200 { "uid": 3, "folder": "erledigt" }`, `404` if the mail is not in the inbox, or `500` with the cause.
