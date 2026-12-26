@@ -1,0 +1,116 @@
+{
+  "name": "join-status-notification",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "REPLACE_WITH_SECRET_PATH",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "799a1e19-8611-478b-8f99-9b92fbc8db6a",
+      "name": "Status Change"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ String($json.body?.creatorEmail ?? '') }}",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              },
+              "rightValue": "^[^\\s@,;:<>()\"\\\\]+@[^\\s@,;:<>()\"\\\\]+$"
+            },
+            {
+              "leftValue": "={{ ['triage', 'todo', 'in-progress', 'awaiting-feedback', 'done'].includes($json.body?.newStatus) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e7cf58e7-e656-40cf-81a3-50e0fc344e6c",
+      "name": "Only Valid Notices"
+    },
+    {
+      "parameters": {
+        "fromEmail": "issue-collector@marcus-hartmann.net",
+        "toEmail": "=<{{ $json.body.creatorEmail }}>",
+        "subject": "=Ihr Ticket wurde aktualisiert: {{ $json.body.taskTitle }}",
+        "emailFormat": "text",
+        "text": "=Guten Tag,\n\nIhr Ticket \"{{ $json.body.taskTitle }}\" hat einen neuen Status: {{ ({ 'triage': 'Eingegangen', 'todo': 'Eingeplant', 'in-progress': 'In Bearbeitung', 'awaiting-feedback': 'Wartet auf Rückmeldung', 'done': 'Erledigt' })[$json.body.newStatus] }}\n\nVielen Dank für Ihre Nachricht!\nDas Join-Team",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ca197aab-8578-48ea-b5b8-8680e8b71d0a",
+      "name": "Status Mail",
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Status Change": {
+      "main": [
+        [
+          {
+            "node": "Only Valid Notices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Valid Notices": {
+      "main": [
+        [
+          {
+            "node": "Status Mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
