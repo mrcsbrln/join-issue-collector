@@ -1,4 +1,4 @@
-import { extractReplyAddress } from "@/lib/autoReply";
+import { extractReplyAddress, getClaimKey } from "@/lib/autoReply";
 
 describe("extractReplyAddress — one sender", () => {
   it.each([
@@ -68,4 +68,32 @@ describe("extractReplyAddress — misleading headers", () => {
   ])("returns null for %p", (from) => {
     expect(extractReplyAddress(from)).toBeNull();
   });
+});
+
+describe("getClaimKey", () => {
+  it.each([
+    "ada@example.com",
+    "Ada@Example.COM",
+    '"ada"@example.com',
+    'a"d"a@example.com',
+    '"a\\da"@example.com',
+    "ada+join@example.com",
+    '"ada+join"@example.com',
+    "ada@example.com.",
+  ])("counts %s as ada@example.com", (recipient) => {
+    expect(getClaimKey(recipient)).toBe("ada@example.com");
+  });
+
+  it("counts both spellings of an umlaut domain as one", () => {
+    expect(getClaimKey("ada@müller.example")).toBe(
+      getClaimKey("ada@xn--mller-kva.example"),
+    );
+  });
+
+  it.each(["bob@example.com", "ada@example.org", "ada@[192.0.2.1]"])(
+    "keeps %s apart",
+    (recipient) => {
+      expect(getClaimKey(recipient)).toBe(recipient);
+    },
+  );
 });

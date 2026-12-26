@@ -1,3 +1,4 @@
+import { domainToASCII } from "url";
 import { createClient } from "@supabase/supabase-js";
 import { DAILY_LIMIT } from "@/lib/dailyLimit";
 
@@ -65,6 +66,17 @@ export function extractReplyAddress(from: unknown): string | null {
   );
 }
 
+/** Maps the spellings of one mailbox to one key, so that they share a cap. */
+export function getClaimKey(recipient: string): string {
+  const at = recipient.lastIndexOf("@");
+  const localPart = recipient
+    .slice(0, at)
+    .replace(/\\(.)|"/g, "$1")
+    .replace(/(?!^)\+.*$/, "");
+  const domain = recipient.slice(at + 1).replace(/\.$/, "");
+  return `${localPart}@${domainToASCII(domain) || domain}`.toLowerCase();
+}
+
 /** Records the reply and returns true, or returns false if a cap is reached. */
 export async function claimAutoReply(
   kind: AutoReplyKind,
@@ -72,7 +84,7 @@ export async function claimAutoReply(
 ): Promise<boolean> {
   const { data, error } = await getSupabaseAdmin().rpc("claim_auto_reply", {
     p_kind: kind,
-    p_recipient: recipient.toLowerCase(),
+    p_recipient: getClaimKey(recipient),
     p_per_recipient: REPLY_LIMITS[kind].perRecipient,
     p_total: REPLY_LIMITS[kind].total,
   });
