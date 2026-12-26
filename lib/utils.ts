@@ -52,6 +52,16 @@ export function randomAvatarColor(name: string): string {
   return colors[name.charCodeAt(0) % colors.length];
 }
 
+// Stored addresses come from outside, so they must not add recipients or fields to the draft.
+export function buildMailtoHref(value: string): string | null {
+  const bracketed = value.match(/<([^<>]*)>\s*$/)?.[1];
+  const address = (bracketed ?? value.replace(/\([^()]*\)/g, "")).trim();
+  const hasExtraRecipient =
+    /[\r\n,;]/.test(address) || address.split("@").length > 2;
+  if (!address || hasExtraRecipient) return null;
+  return `mailto:${encodeURIComponent(address).replace("%40", "@")}`;
+}
+
 export function clsx(
   ...classes: (string | undefined | false | null)[]
 ): string {

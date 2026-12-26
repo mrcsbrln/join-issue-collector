@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { TaskWithRelations, Contact, CreatorType } from "@/lib/types";
 import { createClient } from "@/lib/supabase/client";
+import { buildMailtoHref } from "@/lib/utils";
 import Avatar from "@/components/ui/Avatar";
 import PriorityBadge from "@/components/ui/PriorityBadge";
 import EditTaskForm from "./EditTaskForm";
@@ -163,6 +164,7 @@ export default function TaskDetailModal({
     onUpdate(updated);
   }
 
+  const mailtoHref = buildMailtoHref(currentTask.creator_email ?? "");
   const maxW = isEditing ? "max-w-[1125px]" : "max-w-[530px]";
 
   return (
@@ -258,9 +260,9 @@ export default function TaskDetailModal({
                           {currentTask.creator_email}
                         </span>
                       </div>
-                      {currentTask.creator_type === "external" && (
+                      {currentTask.creator_type === "external" && mailtoHref && (
                         <a
-                          href={`mailto:${currentTask.creator_email}`}
+                          href={mailtoHref}
                           className="flex items-center gap-[4px] text-[#42526e] hover:text-[#2a3647] transition-colors duration-100 self-start"
                         >
                           <svg

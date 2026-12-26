@@ -4,6 +4,7 @@ import {
   formatDate,
   isOverdue,
   clsx,
+  buildMailtoHref,
 } from "@/lib/utils";
 
 describe("getInitials", () => {
@@ -73,5 +74,40 @@ describe("clsx", () => {
 
   it("returns empty string when all values are falsy", () => {
     expect(clsx(false, null, undefined)).toBe("");
+  });
+});
+
+describe("buildMailtoHref", () => {
+  it.each([
+    ["kunde@firma.de", "mailto:kunde@firma.de"],
+    ["kunde+join@firma.de", "mailto:kunde%2Bjoin@firma.de"],
+    ["Max Kunde <kunde@firma.de>", "mailto:kunde@firma.de"],
+    ["Kunde, Max <kunde@firma.de>", "mailto:kunde@firma.de"],
+    ["kunde@firma.de (Max Kunde)", "mailto:kunde@firma.de"],
+    ['"max kunde"@firma.de', "mailto:%22max%20kunde%22@firma.de"],
+  ])("links %s to its single address", (value, href) => {
+    expect(buildMailtoHref(value)).toBe(href);
+  });
+
+  it.each([
+    "kunde@firma.de?bcc=attacker%40evil.example&body=x",
+    "kunde@firma.de?subject=x&body=y#z",
+    "kunde@firma.de%3Fbcc=attacker%40evil.example",
+  ])("keeps %s from adding draft fields", (value) => {
+    const href = buildMailtoHref(value);
+    expect(href).toMatch(/^mailto:kunde@firma\.de%/);
+    expect(href).not.toMatch(/[?&#]|%3Fbcc=/);
+  });
+
+  it.each([
+    "",
+    "   ",
+    "<>",
+    "kunde@firma.de?bcc=attacker@evil.example",
+    "kunde@firma.de,attacker@evil.example",
+    "kunde@firma.de;attacker",
+    "kunde@firma.de\r\nBcc: attacker",
+  ])("returns null for %j", (value) => {
+    expect(buildMailtoHref(value)).toBeNull();
   });
 });
