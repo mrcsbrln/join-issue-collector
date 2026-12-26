@@ -75,7 +75,7 @@ E-Mail Absender: {{ $json.from.value[0].address }}
 
 ```
 Webhook (POST, geheimer Pfad, antwortet sofort mit 200)
-  └─ Filter: genau eine Adresse und ein bekannter Status
+  └─ Filter: genau eine Adresse, eine gültige taskId und ein bekannter Status
        └─ E-Mail senden an creatorEmail
 ```
 
@@ -93,12 +93,14 @@ Webhook (POST, geheimer Pfad, antwortet sofort mit 200)
 **E-Mail Template:**
 
 ```
-Betreff: Ihr Ticket wurde aktualisiert: <Titel>
+Betreff: Ihr Ticket wurde aktualisiert
 
-Ihr Ticket "<Titel>" hat einen neuen Status: <Status auf Deutsch>
+Ihr Ticket hat einen neuen Status: <Status auf Deutsch>
+Ticketnummer: <erste 8 Zeichen der taskId>
 ```
 
-Mail als reinen Text senden, nicht als HTML: Der Titel stammt aus der Mail des Absenders.
+Titel und Beschreibung gehören in keine automatische Mail: Absender lassen sich fälschen,
+und so könnte ein Fremder eigenen Text von dieser Domain an Dritte schicken.
 
 Status-Mails gehen nur an Ersteller externer Tickets. Empfänger und Titel speichert die
 Datenbank beim Anlegen über `POST /api/tasks` (Migration

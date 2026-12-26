@@ -48,7 +48,8 @@
         "fromEmail": "issue-collector@marcus-hartmann.net",
         "toEmail": "=<{{ $json.recipient }}>",
         "subject": "Ihr Ticket wurde erstellt",
-        "html": "=Vielen Dank für Ihre Nachricht!<br><br>Ihr Ticket \"{{ $('Parse LLM Response').first().json.title }}\" wurde erfolgreich erstellt und wird von unserem Team bearbeitet.<br><br>Das Join-Team",
+        "emailFormat": "text",
+        "text": "=Vielen Dank für Ihre Nachricht!\n\nIhr Ticket wurde erfolgreich erstellt und wird von unserem Team bearbeitet.\nTicketnummer: {{ $('HTTP Post Request').first().json.id.slice(0, 8) }}\n\nDas Join-Team",
         "options": {}
       },
       "type": "n8n-nodes-base.emailSend",

@@ -1,3 +1,4 @@
+import collector from "@/n8n/join-issue-collector.json";
 import workflow from "@/n8n/join-status-notification.json";
 
 const nodes = workflow.nodes as unknown as {
@@ -13,9 +14,28 @@ describe("Status notification workflow", () => {
     );
   });
 
-  it("sends plain text, because the title comes from a stranger's mail", () => {
-    const { emailFormat, html } = getNode("Status Mail").parameters;
-    expect(emailFormat).toBe("text");
-    expect(html).toBeUndefined();
-  });
+});
+
+describe("Automatic mails", () => {
+  // Senders can be forged: a mail with their text would reach a third party.
+  const allowed = [
+    "$json.recipient",
+    "$json.body.creatorEmail",
+    "$json.body.newStatus",
+    "$json.body.taskId",
+    "$('HTTP Post Request').first().json.id",
+  ];
+  const mails = [...collector.nodes, ...workflow.nodes].filter(({ type }) =>
+    type.endsWith(".emailSend"),
+  );
+
+  it.each(mails.map(({ name, parameters }) => [name, parameters]))(
+    "%s contains no text from the sender",
+    (_name, parameters) => {
+      const used = JSON.stringify(parameters).match(
+        /\$(?:json|\('[^']+'\)\.first\(\)\.json)(?:\.(?!slice)\w+)*/g,
+      );
+      expect((used ?? []).filter((path) => !allowed.includes(path))).toEqual([]);
+    },
+  );
 });

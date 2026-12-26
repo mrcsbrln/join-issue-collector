@@ -35,6 +35,14 @@
               "rightValue": "^[^\\s@,;:<>()\"\\\\]+@[^\\s@,;:<>()\"\\\\]+$"
             },
             {
+              "leftValue": "={{ String($json.body?.taskId ?? '') }}",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              },
+              "rightValue": "^[0-9a-fA-F-]{36}$"
+            },
+            {
               "leftValue": "={{ ['triage', 'todo', 'in-progress', 'awaiting-feedback', 'done'].includes($json.body?.newStatus) }}",
               "operator": {
                 "type": "boolean",
@@ -60,9 +68,9 @@
       "parameters": {
         "fromEmail": "issue-collector@marcus-hartmann.net",
         "toEmail": "=<{{ $json.body.creatorEmail }}>",
-        "subject": "=Ihr Ticket wurde aktualisiert: {{ $json.body.taskTitle }}",
+        "subject": "Ihr Ticket wurde aktualisiert",
         "emailFormat": "text",
-        "text": "=Guten Tag,\n\nIhr Ticket \"{{ $json.body.taskTitle }}\" hat einen neuen Status: {{ ({ 'triage': 'Eingegangen', 'todo': 'Eingeplant', 'in-progress': 'In Bearbeitung', 'awaiting-feedback': 'Wartet auf Rückmeldung', 'done': 'Erledigt' })[$json.body.newStatus] }}\n\nVielen Dank für Ihre Nachricht!\nDas Join-Team",
+        "text": "=Guten Tag,\n\nIhr Ticket hat einen neuen Status: {{ ({ 'triage': 'Eingegangen', 'todo': 'Eingeplant', 'in-progress': 'In Bearbeitung', 'awaiting-feedback': 'Wartet auf Rückmeldung', 'done': 'Erledigt' })[$json.body.newStatus] }}\nTicketnummer: {{ $json.body.taskId.slice(0, 8) }}\n\nVielen Dank für Ihre Nachricht!\nDas Join-Team",
         "options": {
           "appendAttribution": false
         }
