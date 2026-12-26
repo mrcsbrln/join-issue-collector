@@ -22,6 +22,10 @@ describe("getInitials", () => {
   it("handles leading/trailing whitespace", () => {
     expect(getInitials("  John Doe  ")).toBe("JD");
   });
+
+  it.each(["", "   ", "\t\n"])("returns a placeholder for %j", (name) => {
+    expect(getInitials(name)).toBe("?");
+  });
 });
 
 describe("randomAvatarColor", () => {

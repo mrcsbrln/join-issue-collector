@@ -33,7 +33,7 @@ function ContactAvatar({ contact }: { contact: Contact }) {
 
 function groupByLetter(contacts: Contact[]): Record<string, Contact[]> {
   return contacts.reduce<Record<string, Contact[]>>((acc, c) => {
-    const letter = c.name[0].toUpperCase();
+    const letter = (c.name[0] ?? "?").toUpperCase();
     (acc[letter] ??= []).push(c);
     return acc;
   }, {});
