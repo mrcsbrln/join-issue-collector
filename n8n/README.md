@@ -102,8 +102,16 @@ Vielen Dank für Ihr Feedback!
 Das Join-Team
 ```
 
+Mail als reinen Text senden, nicht als HTML: Der Titel stammt aus der Mail des Absenders.
+
+Status-Mails gehen nur an Ersteller externer Tickets. Empfänger und Titel speichert die
+Datenbank beim Anlegen über `POST /api/tasks` (Migration
+`supabase/migrations/007_status_notices.sql`). Limits pro UTC-Tag: 10 pro Empfänger,
+50 insgesamt.
+
 Nach dem Erstellen des Webhooks: die generierte Webhook-URL als
-`NEXT_PUBLIC_N8N_STATUS_WEBHOOK_URL` in Vercel eintragen.
+`N8N_STATUS_WEBHOOK_URL` in der App eintragen. Die URL ist geheim, denn wer sie kennt,
+kann Mails an beliebige Adressen auslösen. Deshalb nie `NEXT_PUBLIC_` davorsetzen.
 
 ---
 
@@ -152,5 +160,5 @@ die App deployt. Ohne beides verschickt der Workflow keine Antworten.
 2. IMAP-Credentials für `issue-collector@marcus-hartmann.net` konfigurieren
 3. Anthropic API Key als n8n Credential anlegen
 4. `JOIN_API_KEY` als n8n Environment Variable setzen
-5. Webhook-URL aus Workflow 2 kopieren → in Vercel als `NEXT_PUBLIC_N8N_STATUS_WEBHOOK_URL` eintragen
+5. Webhook-URL aus Workflow 2 kopieren → in der App als `N8N_STATUS_WEBHOOK_URL` eintragen
 6. Beide Workflows aktivieren

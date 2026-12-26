@@ -1,12 +1,14 @@
 import { domainToASCII } from "url";
-import { createClient } from "@supabase/supabase-js";
 import { DAILY_LIMIT } from "@/lib/dailyLimit";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 // Replies per UTC day. Each ticket gets a confirmation, so the ticket limit is
-// its cap. A notice is the limit mail or the error mail.
+// its cap. A notice is the limit mail or the error mail. Status is the mail that
+// reports a moved ticket.
 const REPLY_LIMITS = {
   confirmation: { perRecipient: DAILY_LIMIT, total: DAILY_LIMIT },
   notice: { perRecipient: 1, total: 50 },
+  status: { perRecipient: 10, total: 50 },
 };
 
 export type AutoReplyKind = keyof typeof REPLY_LIMITS;
@@ -22,13 +24,6 @@ const ADDRESS = String.raw`(${LOCAL_PART})\s*@\s*(${DOMAIN})`;
 // The QUOTED branch consumes display names, so no address inside one matches.
 const BRACKETED_ADDRESS = new RegExp(`<\\s*${ADDRESS}\\s*>|${QUOTED}`, "g");
 const BARE_ADDRESS = new RegExp(`${ADDRESS}|${QUOTED}`, "g");
-
-function getSupabaseAdmin() {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  );
-}
 
 export function isAutoReplyKind(kind: unknown): kind is AutoReplyKind {
   return typeof kind === "string" && Object.hasOwn(REPLY_LIMITS, kind);
@@ -82,7 +77,7 @@ export async function claimAutoReply(
   kind: AutoReplyKind,
   recipient: string,
 ): Promise<boolean> {
-  const { data, error } = await getSupabaseAdmin().rpc("claim_auto_reply", {
+  const { data, error } = await createAdminClient().rpc("claim_auto_reply", {
     p_kind: kind,
     p_recipient: getClaimKey(recipient),
     p_per_recipient: REPLY_LIMITS[kind].perRecipient,

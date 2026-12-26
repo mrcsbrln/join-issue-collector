@@ -93,17 +93,12 @@ export default function KanbanBoard({
       )
     : tasks;
 
-  function notifyStatusChange(task: TaskWithRelations, newStatus: TaskStatus) {
-    if (!task.creator_email) return;
+  function notifyStatusChange(task: TaskWithRelations) {
+    if (task.creator_type !== "external") return;
     fetch("/api/notify-status", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        taskId: task.id,
-        taskTitle: task.title,
-        newStatus,
-        creatorEmail: task.creator_email,
-      }),
+      body: JSON.stringify({ taskId: task.id }),
     });
   }
 
@@ -129,7 +124,7 @@ export default function KanbanBoard({
       toast.error("Could not move task.");
       return;
     }
-    if (task) notifyStatusChange(task, newStatus);
+    if (task) notifyStatusChange(task);
   }
 
   async function onDragEnd(result: DropResult) {
