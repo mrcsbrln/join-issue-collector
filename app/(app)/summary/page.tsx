@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import PageHeading from "@/components/ui/PageHeading";
 
 async function getSummaryData() {
   const supabase = await createClient();
@@ -64,12 +65,8 @@ function formatDeadline(dateStr: string): string {
 
 function TodoCircleIcon() {
   return (
-    <div className="size-[40px] lg:size-[69px] rounded-full bg-navy group-hover:bg-white flex items-center justify-center shrink-0 text-white group-hover:text-navy transition-colors duration-100">
-      <svg
-        className="w-[15px] h-[15px] lg:w-[25px] lg:h-[25px]"
-        viewBox="0 0 25 25"
-        fill="none"
-      >
+    <div className="size-10 lg:size-14 rounded-full bg-navy group-hover:bg-white flex items-center justify-center shrink-0 text-white group-hover:text-navy transition-colors duration-100">
+      <svg className="size-4 lg:size-5" viewBox="0 0 25 25" fill="none">
         <path
           d="M2.66667 21.6667H4.53333L16.0333 10.1667L14.1667 8.3L2.66667 19.8V21.6667ZM21.7333 8.23333L16.0667 2.63333L17.9333 0.766667C18.4444 0.255556 19.0722 0 19.8167 0C20.5611 0 21.1889 0.255556 21.7 0.766667L23.5667 2.63333C24.0778 3.14444 24.3444 3.76111 24.3667 4.48333C24.3889 5.20556 24.1444 5.82222 23.6333 6.33333L21.7333 8.23333ZM19.8 10.2L5.66667 24.3333H0V18.6667L14.1333 4.53333L19.8 10.2Z"
           fill="currentColor"
@@ -81,12 +78,8 @@ function TodoCircleIcon() {
 
 function DoneCircleIcon() {
   return (
-    <div className="size-[40px] lg:size-[69px] rounded-full bg-navy group-hover:bg-white flex items-center justify-center shrink-0 text-white group-hover:text-navy transition-colors duration-100">
-      <svg
-        className="w-[22px] h-[18px] lg:w-[37px] lg:h-[30px]"
-        viewBox="0 0 37 30"
-        fill="none"
-      >
+    <div className="size-10 lg:size-14 rounded-full bg-navy group-hover:bg-white flex items-center justify-center shrink-0 text-white group-hover:text-navy transition-colors duration-100">
+      <svg className="w-5 h-4 lg:w-7 lg:h-6" viewBox="0 0 37 30" fill="none">
         <path
           d="M3.5 14.566L14.7288 25.6321L33.4434 3.5"
           stroke="currentColor"
@@ -101,9 +94,9 @@ function DoneCircleIcon() {
 
 function UrgentCircleIcon() {
   return (
-    <div className="size-[40px] lg:size-[60px] rounded-full bg-priority-urgent flex items-center justify-center shrink-0">
+    <div className="size-8 sm:size-10 lg:size-14 rounded-full bg-priority-urgent flex items-center justify-center shrink-0">
       <svg
-        className="w-[22px] h-[16px] lg:w-[35px] lg:h-[26px]"
+        className="w-4 h-3 sm:w-5 sm:h-4 lg:w-7 lg:h-5"
         viewBox="0 0 35 26"
         fill="none"
       >
@@ -121,7 +114,7 @@ function UrgentCircleIcon() {
 }
 
 const cardBase =
-  "group bg-white rounded-[30px] shadow-[0_0_4px_rgba(0,0,0,0.1)] hover:bg-navy hover:shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-all duration-100";
+  "group bg-white rounded-panel shadow-card hover:bg-navy hover:shadow-raised transition-all duration-100";
 
 function StatCard({
   href,
@@ -137,14 +130,14 @@ function StatCard({
   return (
     <Link
       href={href}
-      className={`${cardBase} flex items-center gap-[12px] lg:gap-[18px] flex-1 h-[110px] lg:h-[168px] justify-center`}
+      className={`${cardBase} flex items-center gap-3 lg:gap-5 flex-1 h-28 lg:h-40 justify-center`}
     >
       {icon}
       <div className="flex flex-col items-center">
-        <span className="text-[47px] lg:text-[64px] font-semibold leading-[1.2] text-black group-hover:text-white">
+        <span className="text-metric font-semibold tabular-nums text-black group-hover:text-white">
           {count}
         </span>
-        <span className="text-[16px] lg:text-[20px] font-normal text-navy group-hover:text-white whitespace-nowrap">
+        <span className="text-base font-normal text-navy group-hover:text-white whitespace-nowrap">
           {label}
         </span>
       </div>
@@ -156,12 +149,12 @@ function EmailRequestsCard({ count }: { count: number }) {
   return (
     <Link
       href="/board"
-      className={`${cardBase} flex flex-col items-center justify-center shrink-0 w-[100px] lg:w-[168px] h-full`}
+      className={`${cardBase} flex flex-col items-center justify-center shrink-0 w-21 sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-3rem)/3)] h-full`}
     >
-      <span className="text-[47px] lg:text-[64px] font-semibold leading-[1.2] text-transparent bg-gradient-to-b from-[#8933fc] to-[#29abe2] bg-clip-text group-hover:text-white group-hover:bg-none">
+      <span className="text-metric font-semibold tabular-nums text-transparent bg-gradient-to-b from-[#8933fc] to-[#29abe2] bg-clip-text group-hover:text-white group-hover:bg-none">
         {count}
       </span>
-      <div className="text-[14px] lg:text-[20px] font-normal text-navy group-hover:text-white text-center leading-[1.2]">
+      <div className="text-sm lg:text-base font-normal text-navy group-hover:text-white text-center leading-snug">
         <p>Email</p>
         <p>requests</p>
       </div>
@@ -179,25 +172,25 @@ function UrgencyCard({
   return (
     <Link
       href="/board"
-      className={`${cardBase} flex-1 min-w-0 flex items-center justify-center gap-[4px] lg:gap-[16px] h-full px-3 lg:px-12`}
+      className={`${cardBase} flex-1 min-w-0 flex items-center justify-center gap-2.5 sm:gap-4 lg:gap-6 h-full px-3 lg:px-6`}
     >
-      <div className="flex items-center shrink-0">
+      <div className="flex items-center gap-2 lg:gap-4 shrink-0">
         <UrgentCircleIcon />
         <div className="flex flex-col items-center">
-          <span className="text-[40px] lg:text-[64px] font-semibold leading-[1.2] text-black group-hover:text-white w-[44px] lg:w-[50px] text-center">
+          <span className="text-metric font-semibold tabular-nums text-black group-hover:text-white">
             {count}
           </span>
-          <span className="text-[14px] lg:text-[16px] font-normal text-navy group-hover:text-white">
+          <span className="text-sm lg:text-base font-normal text-navy group-hover:text-white">
             Urgent
           </span>
         </div>
       </div>
-      <div className="w-px h-[68px] lg:h-[102px] bg-border group-hover:bg-white/30 shrink-0" />
-      <div className="flex flex-col gap-[4px] lg:gap-[13px] min-w-0">
-        <span className="text-[11px] lg:text-[21px] font-bold text-navy group-hover:text-white leading-[1.2]">
+      <div className="w-px h-16 lg:h-20 bg-border group-hover:bg-white/30 shrink-0" />
+      <div className="flex flex-col gap-1 lg:gap-2 min-w-0">
+        <span className="text-sm lg:text-xl font-bold text-navy group-hover:text-white leading-snug">
           {deadline ? formatDeadline(deadline) : "No deadline"}
         </span>
-        <span className="text-[11px] lg:text-[16px] font-normal text-navy group-hover:text-white">
+        <span className="text-sm lg:text-base font-normal text-navy group-hover:text-white leading-snug">
           Upcoming Deadline
         </span>
       </div>
@@ -219,12 +212,12 @@ function MiniStatCard({
   return (
     <Link
       href={href}
-      className={`${cardBase} flex flex-col items-center justify-center flex-1 h-[116px] lg:size-[168px]`}
+      className={`${cardBase} flex flex-col items-center justify-center flex-1 h-28 lg:h-40`}
     >
-      <span className="text-[47px] lg:text-[64px] font-semibold leading-[1.2] text-black group-hover:text-white">
+      <span className="text-metric font-semibold tabular-nums text-black group-hover:text-white">
         {count}
       </span>
-      <div className="text-[14px] lg:text-[20px] font-normal text-navy group-hover:text-white text-center leading-[1.2]">
+      <div className="text-sm lg:text-base font-normal text-navy group-hover:text-white text-center leading-snug">
         <p>{line1}</p>
         <p>{line2}</p>
       </div>
@@ -238,20 +231,11 @@ export default async function SummaryPage() {
 
   return (
     <div>
-      <div className="mb-8 lg:mb-[59px] flex flex-col xl:flex-row xl:items-center xl:gap-[30px]">
-        <h1 className="text-[47px] lg:text-[61px] font-bold leading-[1.2] text-black whitespace-nowrap">
-          Join 360
-        </h1>
-        <div className="hidden xl:block w-px h-[59px] bg-border shrink-0" />
-        <p className="text-[20px] lg:text-[27px] font-normal text-navy whitespace-nowrap">
-          Key Metrics at a Glance
-        </p>
-        <div className="w-[90px] h-px bg-blue mt-2 xl:hidden" />
-      </div>
+      <PageHeading title="Join 360" subtitle="Key Metrics at a Glance" />
 
-      <div className="flex flex-col xl:flex-row xl:gap-20 xl:items-center">
-        <div className="flex flex-col items-stretch gap-2 lg:gap-7 w-full lg:max-w-[560px] xl:max-w-none xl:w-[560px] xl:shrink-0">
-          <div className="flex gap-2 lg:gap-8">
+      <div className="flex flex-col xl:flex-row xl:gap-16 xl:items-center">
+        <div className="flex flex-col items-stretch gap-3 lg:gap-6 w-full lg:max-w-[560px] xl:max-w-none xl:w-[560px] xl:shrink-0">
+          <div className="flex gap-3 lg:gap-6">
             <StatCard
               href="/board"
               icon={<TodoCircleIcon />}
@@ -265,11 +249,11 @@ export default async function SummaryPage() {
               label="Done"
             />
           </div>
-          <div className="flex gap-2 lg:gap-7 h-[110px] lg:h-[168px]">
+          <div className="flex gap-3 lg:gap-6 h-28 lg:h-40">
             <UrgencyCard count={data.urgent} deadline={data.nextDeadline} />
             <EmailRequestsCard count={data.triage} />
           </div>
-          <div className="flex gap-2 lg:gap-7">
+          <div className="flex gap-3 lg:gap-6">
             <MiniStatCard
               href="/board"
               count={data.total}
@@ -291,12 +275,12 @@ export default async function SummaryPage() {
           </div>
         </div>
 
-        <div className="hidden xl:block pl-20">
-          <p className="text-[47px] font-medium text-navy leading-[1.2]">
+        <div className="hidden xl:block min-w-0">
+          <p className="text-heading font-medium text-navy">
             {data.isGuest ? `${greeting.replace(/,$/, "")}!` : greeting}
           </p>
           {!data.isGuest && (
-            <p className="text-[64px] font-bold text-blue leading-[1.2]">
+            <p className="text-page font-bold text-blue wrap-break-word">
               {data.name}
             </p>
           )}
