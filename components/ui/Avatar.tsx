@@ -16,8 +16,8 @@ const AVATAR_COLORS = [
   "#FFBB2B",
 ];
 
-const sizeMap = { sm: 32, md: 42, header: 56 };
-const fontSizeMap = { sm: "text-xs", md: "text-sm", header: "text-[16px]" };
+const sizeMap = { sm: 32, md: 42, header: 48 };
+const fontSizeMap = { sm: "text-xs", md: "text-sm", header: "text-base" };
 const borderMap = { sm: 2, md: 2, header: 3 };
 
 interface AvatarProps {

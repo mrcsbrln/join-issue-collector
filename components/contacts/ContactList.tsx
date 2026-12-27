@@ -3,12 +3,13 @@
 import { Contact } from "@/lib/types";
 import { getInitials } from "@/lib/utils";
 import { getSafeAvatarColor } from "@/components/ui/Avatar";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 
 function PersonAddIcon() {
   return (
     <svg
-      width="32"
-      height="32"
+      width="24"
+      height="24"
       viewBox="0 0 24 24"
       fill="white"
       aria-hidden="true"
@@ -21,7 +22,7 @@ function PersonAddIcon() {
 function ContactAvatar({ contact }: { contact: Contact }) {
   return (
     <div
-      className="size-[42px] rounded-full flex items-center justify-center text-white text-[16px] font-medium shrink-0"
+      className="size-[42px] rounded-full flex items-center justify-center text-white text-sm font-medium shrink-0"
       style={{
         backgroundColor: getSafeAvatarColor(contact.name, contact.color),
       }}
@@ -59,18 +60,20 @@ function ContactRow({
     <button
       type="button"
       onClick={onSelect}
-      className={`flex gap-4 lg:gap-[35px] items-center px-[24px] py-[15px] rounded-[10px] w-full lg:w-[352px] cursor-pointer border-0 text-left transition-colors duration-100 ${
+      className={`flex gap-4 items-center px-4 py-3 rounded-control w-full cursor-pointer border-0 text-left transition-colors duration-100 ${
         selected ? "bg-navy" : "bg-white hover:bg-navy/5"
       }`}
     >
       <ContactAvatar contact={contact} />
-      <div className="flex flex-col gap-[5px] min-w-0">
+      <div className="flex flex-col gap-0.5 min-w-0">
         <span
-          className={`text-[20px] truncate ${selected ? "text-white" : "text-black"}`}
+          className={`text-base font-medium truncate ${selected ? "text-white" : "text-black"}`}
         >
           {contact.name}
         </span>
-        <span className="text-[16px] text-[#007cee] truncate">
+        <span
+          className={`text-sm truncate ${selected ? "text-blue" : "text-blue-hover"}`}
+        >
           {contact.email}
         </span>
       </div>
@@ -91,10 +94,10 @@ function LetterGroup({
 }) {
   return (
     <div>
-      <div className="px-[36px] py-[17px]">
-        <span className="text-[20px] text-black">{letter}</span>
+      <div className="px-4 pt-6 pb-2">
+        <span className="text-base font-semibold text-ink-soft">{letter}</span>
       </div>
-      <div className="h-px bg-[#D1D1D1] mb-2" />
+      <div className="h-px bg-border mb-2" />
       {contacts.map((contact) => (
         <ContactRow
           key={contact.id}
@@ -116,18 +119,18 @@ export default function ContactList({
   const grouped = groupByLetter(contacts);
 
   return (
-    <div className="w-full lg:w-[456px] lg:shrink-0 bg-white min-h-screen lg:min-h-0 lg:shadow-[4px_0px_6px_0px_rgba(0,0,0,0.08)] flex flex-col lg:overflow-hidden">
-      <div className="hidden lg:block px-[24px] py-[32px] shrink-0">
+    <div className="w-full lg:w-96 lg:shrink-0 bg-white min-h-screen lg:min-h-0 lg:shadow-card flex flex-col lg:overflow-hidden">
+      <div className="hidden lg:block px-6 pt-8 pb-2 shrink-0">
         <button
           type="button"
           onClick={onAdd}
-          className="flex items-center justify-center gap-4 w-full lg:w-[352px] py-3 bg-navy text-white text-[21px] font-bold rounded-[10px] cursor-pointer border-0 hover:bg-blue transition-colors duration-100"
+          className={buttonStyles("primary", "md", "w-full")}
         >
           Add new contact
           <PersonAddIcon />
         </button>
       </div>
-      <div className="lg:flex-1 lg:overflow-y-auto px-[24px] pb-[32px]">
+      <div className="lg:flex-1 lg:overflow-y-auto px-gutter lg:px-6 pb-8">
         {Object.entries(grouped).map(([letter, groupContacts]) => (
           <LetterGroup
             key={letter}

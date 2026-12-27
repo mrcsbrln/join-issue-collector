@@ -32,9 +32,9 @@ export default async function StaticPageShell({
   return (
     <div className="min-h-screen bg-bg-app">
       <LoggedOutSidebar />
-      <header className="fixed top-0 lg:left-[232px] left-0 right-0 h-[96px] bg-white z-30 flex items-center px-gutter drop-shadow-[0px_4px_2px_rgba(0,0,0,0.1)]">
+      <header className="fixed top-0 lg:left-[232px] left-0 right-0 h-[96px] bg-white z-30 flex items-center px-gutter shadow-card">
         <JoinLogo width={55} variant="dark" className="lg:hidden" />
-        <span className="hidden lg:block text-[20px] font-normal text-black">
+        <span className="hidden lg:block text-lg text-navy">
           Kanban Project Management Tool
         </span>
       </header>

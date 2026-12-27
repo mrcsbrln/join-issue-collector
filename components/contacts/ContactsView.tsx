@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { Contact } from "@/lib/types";
 import { createClient } from "@/lib/supabase/client";
+import PageHeading from "@/components/ui/PageHeading";
 import ContactList from "./ContactList";
 import ContactDetail from "./ContactDetail";
 import ContactFormModal from "./ContactFormModal";
@@ -93,11 +94,11 @@ export default function ContactsView({ initialContacts }: ContactsViewProps) {
     <>
       {/* Mobile: back button in detail view only */}
       {selectedId !== null && (
-        <div className="lg:hidden mb-6">
+        <div className="lg:hidden mb-4">
           <button
             type="button"
             onClick={() => setSelectedId(null)}
-            className="flex items-center gap-2 text-navy text-[16px] cursor-pointer border-0 bg-transparent hover:text-blue transition-colors duration-100"
+            className="flex items-center gap-2 text-navy text-base h-11 cursor-pointer border-0 bg-transparent hover:text-blue transition-colors duration-100"
           >
             <ArrowLeftIcon />
             Contacts
@@ -120,15 +121,11 @@ export default function ContactsView({ initialContacts }: ContactsViewProps) {
 
         {/* Detail panel — hidden on mobile when no contact is selected */}
         <div
-          className={`${selectedId === null ? "hidden lg:block" : ""} px-[16px] pt-4 lg:flex-1 lg:min-w-0 lg:px-0 lg:pl-[55px] lg:pr-[40px] lg:pt-[110px] lg:pb-[40px] lg:overflow-y-auto`}
+          className={`${selectedId === null ? "hidden lg:block" : ""} px-gutter lg:flex-1 lg:min-w-0 lg:py-10 lg:overflow-y-auto`}
         >
           {/* Desktop heading */}
-          <div className="hidden lg:flex lg:flex-col xl:flex-row xl:items-center gap-4 xl:gap-[30px] mb-[55px]">
-            <h1 className="text-[61px] font-bold leading-[1.2] text-black">
-              Contacts
-            </h1>
-            <div className="hidden xl:block w-px h-[59px] bg-navy shrink-0" />
-            <span className="text-[27px] text-navy">Better with a team</span>
+          <div className="hidden lg:block">
+            <PageHeading title="Contacts" subtitle="Better with a team" />
           </div>
           {selectedContact && (
             <ContactDetail
@@ -145,7 +142,8 @@ export default function ContactsView({ initialContacts }: ContactsViewProps) {
         <button
           type="button"
           onClick={openAdd}
-          className="lg:hidden fixed bottom-24 right-4 bg-navy rounded-[46px] p-3 border-0 cursor-pointer hover:bg-blue transition-colors duration-100 drop-shadow-[0px_4px_2px_rgba(0,0,0,0.25)]"
+          aria-label="Add new contact"
+          className="lg:hidden fixed bottom-24 right-gutter bg-navy rounded-full size-14 flex items-center justify-center border-0 cursor-pointer hover:bg-blue transition-colors duration-100 shadow-raised"
         >
           <PersonAddIcon />
         </button>

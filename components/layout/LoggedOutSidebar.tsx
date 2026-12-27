@@ -49,7 +49,7 @@ export default function LoggedOutSidebar() {
             key={href}
             href={href}
             className={[
-              "px-15 py-2 text-base font-normal transition-colors duration-100",
+              "px-15 py-2.5 text-sm font-normal transition-colors duration-100",
               pathname === href
                 ? "bg-[#091931] text-muted"
                 : "text-muted hover:text-white",

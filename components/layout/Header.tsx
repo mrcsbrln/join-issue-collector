@@ -56,9 +56,9 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 lg:left-[232px] right-0 h-[96px] bg-white z-30 flex items-center justify-between px-gutter drop-shadow-[0px_4px_2px_rgba(0,0,0,0.1)]">
+    <header className="fixed top-0 left-0 lg:left-[232px] right-0 h-[96px] bg-white z-30 flex items-center justify-between px-gutter shadow-card">
       <JoinLogo width={55} variant="dark" className="lg:hidden" />
-      <span className="hidden lg:block text-[20px] font-normal text-black">
+      <span className="hidden lg:block text-lg text-navy">
         Kanban Project Management Tool
       </span>
 
@@ -66,7 +66,7 @@ export default function Header() {
         <Link
           href="/help"
           aria-label="Help"
-          className="hidden lg:flex items-center justify-center size-[32px] text-[#a8a8a8] hover:text-navy transition-all duration-100 group"
+          className="hidden lg:flex items-center justify-center size-[32px] text-ink-soft hover:text-navy transition-all duration-100 group"
         >
           <svg
             className="size-[20px] group-hover:size-[24px] transition-all duration-100"
@@ -99,7 +99,7 @@ export default function Header() {
             <>
               <div className="fixed inset-0 z-10" onClick={closeMenu} />
               <div
-                className="fixed top-[96px] right-gutter z-20 bg-navy rounded-tl-[20px] rounded-br-[20px] rounded-bl-[20px] shadow-[0_0_4px_rgba(0,0,0,0.1)] p-[10px] overflow-hidden"
+                className="fixed top-[96px] right-gutter z-20 bg-navy rounded-tl-[20px] rounded-br-[20px] rounded-bl-[20px] shadow-raised p-2.5 overflow-hidden"
                 style={{
                   animation: menuClosing
                     ? "slide-out-right 140ms ease-in forwards"
@@ -115,14 +115,14 @@ export default function Header() {
                     key={href}
                     href={href}
                     onClick={closeMenu}
-                    className="flex items-center h-[46px] px-[16px] rounded-[8px] text-[#cdcdcd] text-[16px] whitespace-nowrap hover:bg-white/10 transition-colors duration-100"
+                    className="flex items-center h-11.5 px-4 rounded-chip text-[#cdcdcd] text-base whitespace-nowrap hover:bg-white/10 transition-colors duration-100"
                   >
                     {label}
                   </Link>
                 ))}
                 <button
                   onClick={handleLogout}
-                  className="flex items-center w-full h-[46px] px-[16px] rounded-[8px] text-[#cdcdcd] text-[16px] whitespace-nowrap hover:bg-white/10 transition-colors duration-100"
+                  className="flex items-center w-full h-11.5 px-4 rounded-chip text-[#cdcdcd] text-base whitespace-nowrap hover:bg-white/10 transition-colors duration-100"
                 >
                   Log out
                 </button>

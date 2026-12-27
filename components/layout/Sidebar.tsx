@@ -59,7 +59,7 @@ export default function Sidebar() {
         <JoinLogo width={100} variant="light" />
       </div>
 
-      <nav className="flex flex-col gap-3.75 flex-1">
+      <nav className="flex flex-col gap-2 flex-1">
         {mainNav.map((item) => (
           <NavLink key={item.href} {...item} />
         ))}
@@ -71,7 +71,7 @@ export default function Sidebar() {
             key={href}
             href={href}
             className={[
-              "px-15 py-2 text-base font-normal transition-colors duration-100",
+              "px-15 py-2.5 text-sm font-normal transition-colors duration-100",
               pathname === href
                 ? "bg-[#091931] text-muted"
                 : "text-muted hover:text-white",
