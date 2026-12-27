@@ -137,14 +137,14 @@ export default function SubtaskInput({
     <div className="flex flex-col gap-2">
       {/* Add input */}
       <div
-        className={`flex items-center justify-between bg-white border rounded-[10px] px-4 py-[12px] transition-colors duration-100 ${isTyping ? "border-blue" : "border-border"}`}
+        className={`flex items-center justify-between bg-white border rounded-control h-12 px-4 transition-colors duration-100 ${isTyping ? "border-blue" : "border-border focus-within:border-blue"}`}
       >
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleAddKey}
-          placeholder="Add  new subtask"
-          className="flex-1 text-[16px] text-navy placeholder:text-muted bg-transparent outline-none border-none"
+          placeholder="Add new subtask"
+          className="flex-1 min-w-0 text-base text-navy placeholder:text-muted bg-transparent outline-none border-none"
         />
         {isTyping && (
           <div className="flex items-center gap-1 shrink-0">
@@ -169,14 +169,14 @@ export default function SubtaskInput({
           /* Edit mode — blue bottom border only */
           <div
             key={i}
-            className="flex items-center justify-between h-[48px] px-4 py-1 border-b border-blue bg-white"
+            className="flex items-center justify-between h-12 px-4 border-b border-blue bg-white"
           >
             <input
               value={editValue}
               onChange={(e) => setEditValue(e.target.value)}
               onKeyDown={handleEditKey}
               autoFocus
-              className="flex-1 text-[16px] text-navy bg-transparent outline-none border-none"
+              className="flex-1 min-w-0 text-base text-navy bg-transparent outline-none border-none"
             />
             <div className="flex items-center gap-1 shrink-0">
               <button
@@ -200,9 +200,9 @@ export default function SubtaskInput({
           /* Display mode */
           <div
             key={i}
-            className="flex items-center justify-between h-[48px] px-4 py-1 rounded-[10px] hover:bg-bg-app transition-colors duration-100"
+            className="flex items-center justify-between gap-2 min-h-12 px-4 py-1 rounded-control hover:bg-bg-app transition-colors duration-100"
           >
-            <ul className="flex-1 text-[16px] text-navy list-disc list-inside">
+            <ul className="flex-1 min-w-0 text-base text-navy list-disc list-inside">
               <li>{subtask}</li>
             </ul>
             <div className="flex items-center gap-1 shrink-0">

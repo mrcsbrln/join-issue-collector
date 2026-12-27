@@ -73,7 +73,7 @@ const configs: Record<
 export default function PriorityBadge({ priority }: { priority: Priority }) {
   const { label, color, icon } = configs[priority];
   return (
-    <span className="flex items-center gap-2 text-[20px]" style={{ color }}>
+    <span className="flex items-center gap-2 text-base" style={{ color }}>
       {label} {icon}
     </span>
   );

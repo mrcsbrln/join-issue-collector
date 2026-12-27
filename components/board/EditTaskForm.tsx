@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import {
@@ -14,131 +14,47 @@ import { createClient } from "@/lib/supabase/client";
 import PrioritySelector from "@/components/tasks/PrioritySelector";
 import AssignedToDropdown from "@/components/tasks/AssignedToDropdown";
 import SubtaskInput from "@/components/tasks/SubtaskInput";
+import CategoryDropdown from "@/components/tasks/CategoryDropdown";
+import Button from "@/components/ui/Button";
+import {
+  CancelIcon,
+  CheckIcon,
+  FormGroup,
+  Required,
+  TaskFormLayout,
+  TaskFormValues,
+  TaskTextFields,
+} from "@/components/tasks/TaskFormFields";
 
-interface FormValues {
-  title: string;
-  description: string;
-  dueDate: string;
-}
-
-function CalendarIcon() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="#2A3647"
-      aria-hidden="true"
-    >
-      <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M4 12L9.5 17.5L20 6"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CancelIcon() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M18 6L6 18M6 6L18 18"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function CategoryDropdown({
-  value,
-  onChange,
-  error,
+function ExistingSubtasks({
+  subtasks,
+  onRemove,
 }: {
-  value: Category | null;
-  onChange: (c: Category) => void;
-  error?: string;
+  subtasks: Subtask[];
+  onRemove: (id: string) => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const options: Category[] = ["Technical Task", "User Story"];
-
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node))
-        setOpen(false);
-    }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
-
+  if (subtasks.length === 0) return null;
   return (
-    <div className="flex flex-col gap-1" ref={ref}>
-      <div className="relative">
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          className={`flex items-center justify-between bg-white border px-4 py-[12px] w-full cursor-pointer text-left transition-colors duration-100 ${open ? "rounded-t-[10px] border-b-0" : "rounded-[10px]"} ${error ? "border-error" : "border-border"}`}
+    <ul className="flex flex-col">
+      {subtasks.map((s) => (
+        <li
+          key={s.id}
+          className="flex items-center justify-between gap-2 min-h-11 pl-4 rounded-control hover:bg-bg-app transition-colors duration-100"
         >
-          <span className={`text-[16px] ${value ? "text-navy" : "text-muted"}`}>
-            {value ?? "Select task category"}
+          <span className="text-base text-navy flex-1 min-w-0 py-2 wrap-break-word">
+            · {s.title}
           </span>
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="#2A3647"
-            className={`transition-transform duration-100 shrink-0 ${open ? "rotate-180" : ""}`}
+          <button
+            type="button"
+            onClick={() => onRemove(s.id)}
+            aria-label={`Remove subtask ${s.title}`}
+            className="flex items-center justify-center size-11 shrink-0 cursor-pointer text-navy hover:text-blue transition-colors duration-100"
           >
-            <path d="M7 10l5 5 5-5z" />
-          </svg>
-        </button>
-        {open && (
-          <div
-            className={`absolute left-0 right-0 z-20 bg-white border border-t-0 rounded-b-[10px] overflow-hidden shadow-[0_4px_6px_rgba(0,0,0,0.08)] ${error ? "border-error" : "border-border"}`}
-          >
-            {options.map((opt) => (
-              <button
-                key={opt}
-                type="button"
-                onClick={() => {
-                  onChange(opt);
-                  setOpen(false);
-                }}
-                className="block w-full text-left px-4 py-[12px] text-[16px] text-navy cursor-pointer border-0 hover:bg-bg-app transition-colors duration-100"
-              >
-                {opt}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-      {error && <p className="text-error text-sm">{error}</p>}
-    </div>
+            <CancelIcon />
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -167,14 +83,8 @@ export default function EditTaskForm({
   );
   const [removedIds, setRemovedIds] = useState<string[]>([]);
   const [newSubtasks, setNewSubtasks] = useState<string[]>([]);
-  const dateInputRef = useRef<HTMLInputElement>(null);
 
-  const {
-    register,
-    handleSubmit,
-    watch,
-    formState: { errors },
-  } = useForm<FormValues>({
+  const form = useForm<TaskFormValues>({
     defaultValues: {
       title: task.title,
       description: task.description ?? "",
@@ -182,16 +92,12 @@ export default function EditTaskForm({
     },
   });
 
-  const { ref: dueDateRef, ...dueDateRest } = register("dueDate", {
-    validate: (v) => v !== "" || "This field is required",
-  });
-
   function removeExisting(id: string) {
     setExistingSubtasks((prev) => prev.filter((s) => s.id !== id));
     setRemovedIds((prev) => [...prev, id]);
   }
 
-  async function onSubmit(values: FormValues) {
+  async function onSubmit(values: TaskFormValues) {
     if (!category) {
       setCategoryError("This field is required");
       return;
@@ -226,14 +132,12 @@ export default function EditTaskForm({
         if (delErr) throw delErr;
       }
       if (toInsert.length > 0) {
-        const { error: insErr } = await supabase
-          .from("task_contacts")
-          .insert(
-            toInsert.map((contactId) => ({
-              task_id: task.id,
-              contact_id: contactId,
-            })),
-          );
+        const { error: insErr } = await supabase.from("task_contacts").insert(
+          toInsert.map((contactId) => ({
+            task_id: task.id,
+            contact_id: contactId,
+          })),
+        );
         if (insErr) throw insErr;
       }
 
@@ -276,173 +180,63 @@ export default function EditTaskForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 items-start">
-        {/* Left column */}
-        <div className="flex flex-col gap-4 lg:gap-6 w-full lg:flex-1 lg:min-w-0 lg:max-w-[440px]">
-          <div className="flex flex-col gap-2">
-            <label className="text-[16px] lg:text-[20px] text-navy">
-              Title<span className="text-[#FF8190]">*</span>
-            </label>
-            <div
-              className={`bg-white border rounded-[10px] px-4 py-3 focus-within:border-blue transition-colors duration-100 ${errors.title ? "border-error" : "border-border"}`}
-            >
-              <input
-                {...register("title", {
-                  validate: (v) => v.trim() !== "" || "This field is required",
-                })}
-                placeholder="Enter a title"
-                className="w-full text-[16px] lg:text-[20px] text-navy placeholder:text-muted bg-transparent outline-none border-none"
+    <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
+      <TaskFormLayout
+        left={<TaskTextFields form={form} />}
+        right={
+          <>
+            <FormGroup label="Priority">
+              <PrioritySelector value={priority} onChange={setPriority} />
+            </FormGroup>
+            <FormGroup label="Assigned to">
+              <AssignedToDropdown
+                contacts={contacts}
+                value={assignedIds}
+                onChange={setAssignedIds}
               />
-            </div>
-            {errors.title && (
-              <p className="text-error text-sm">{errors.title.message}</p>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-[16px] lg:text-[20px] text-navy">
-              Description
-            </label>
-            <textarea
-              {...register("description")}
-              placeholder="Enter a Description"
-              rows={4}
-              className="w-full bg-white border border-border rounded-[10px] px-4 py-3 text-[16px] lg:text-[20px] text-navy placeholder:text-muted outline-none resize-none focus:border-blue transition-colors duration-100"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-[16px] lg:text-[20px] text-navy">
-              Due date<span className="text-[#FF8190]">*</span>
-            </label>
-            <div
-              className={`relative flex items-center justify-between bg-white border rounded-[10px] px-[21px] py-[8px] cursor-pointer transition-colors duration-100 ${errors.dueDate ? "border-error" : "border-border hover:border-blue focus-within:border-blue"}`}
+            </FormGroup>
+            <FormGroup
+              label={
+                <>
+                  Category
+                  <Required />
+                </>
+              }
             >
-              <span
-                className={`text-[16px] ${watch("dueDate") ? "text-navy" : "text-muted"}`}
-              >
-                {watch("dueDate")
-                  ? watch("dueDate").split("-").reverse().join("/")
-                  : "dd/mm/yyyy"}
-              </span>
-              <CalendarIcon />
-              <input
-                {...dueDateRest}
-                ref={(e) => {
-                  dueDateRef(e);
-                  dateInputRef.current = e;
+              <CategoryDropdown
+                value={category}
+                onChange={(c) => {
+                  setCategory(c);
+                  setCategoryError("");
                 }}
-                type="date"
-                onClick={() => dateInputRef.current?.showPicker?.()}
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                error={categoryError}
               />
-            </div>
-            {errors.dueDate && (
-              <p className="text-error text-[16px]">{errors.dueDate.message}</p>
-            )}
-          </div>
-        </div>
-
-        <div className="hidden lg:block w-px self-stretch bg-border shrink-0" />
-
-        {/* Right column */}
-        <div className="flex flex-col gap-4 lg:gap-6 w-full lg:flex-1 lg:min-w-0 lg:max-w-[440px]">
-          <div className="flex flex-col gap-2">
-            <label className="text-[16px] lg:text-[20px] text-navy">
-              Priority
-            </label>
-            <PrioritySelector value={priority} onChange={setPriority} />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-[16px] lg:text-[20px] text-navy">
-              Assigned to
-            </label>
-            <AssignedToDropdown
-              contacts={contacts}
-              value={assignedIds}
-              onChange={setAssignedIds}
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-[16px] lg:text-[20px] text-navy">
-              Category<span className="text-[#FF8190]">*</span>
-            </label>
-            <CategoryDropdown
-              value={category}
-              onChange={(c) => {
-                setCategory(c);
-                setCategoryError("");
-              }}
-              error={categoryError}
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label className="text-[16px] lg:text-[20px] text-navy">
-              Subtasks
-            </label>
-            {existingSubtasks.length > 0 && (
-              <div className="flex flex-col gap-1 mb-1">
-                {existingSubtasks.map((s) => (
-                  <div
-                    key={s.id}
-                    className="flex items-center justify-between h-[40px] px-4 rounded-[10px] hover:bg-bg-app transition-colors duration-100"
-                  >
-                    <span className="text-[16px] text-navy flex-1">
-                      · {s.title}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => removeExisting(s.id)}
-                      className="cursor-pointer text-navy hover:text-blue transition-colors duration-100"
-                    >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M18 6L6 18M6 6L18 18"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-            <SubtaskInput subtasks={newSubtasks} onChange={setNewSubtasks} />
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 mt-8">
-        <div className="hidden lg:block lg:flex-1 lg:max-w-[440px]" />
-        <div className="hidden lg:block w-px shrink-0" />
-        <div className="flex justify-end gap-4 lg:flex-1 lg:max-w-[440px]">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="flex items-center gap-1 px-3 py-2 lg:p-[16px] text-[16px] lg:text-[20px] text-navy bg-white border border-navy rounded-[10px] cursor-pointer hover:border-blue hover:text-blue transition-all duration-100"
-          >
-            Cancel <CancelIcon />
-          </button>
-          <button
-            type="submit"
-            disabled={loading}
-            className="flex items-center gap-1 px-3 py-2 lg:p-[16px] text-[16px] lg:text-[21px] text-white font-bold bg-navy rounded-[10px] cursor-pointer border-0 hover:bg-blue transition-all duration-100 disabled:opacity-50"
-          >
-            {loading ? "Saving…" : "Save"} <CheckIcon />
-          </button>
-        </div>
-      </div>
+            </FormGroup>
+            <FormGroup label="Subtasks">
+              <ExistingSubtasks
+                subtasks={existingSubtasks}
+                onRemove={removeExisting}
+              />
+              <SubtaskInput subtasks={newSubtasks} onChange={setNewSubtasks} />
+            </FormGroup>
+          </>
+        }
+        actions={
+          <>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={onCancel}
+              className="max-sm:px-4"
+            >
+              Cancel <CancelIcon />
+            </Button>
+            <Button type="submit" disabled={loading} className="max-sm:px-4">
+              {loading ? "Saving…" : "Save"} <CheckIcon />
+            </Button>
+          </>
+        }
+      />
     </form>
   );
 }

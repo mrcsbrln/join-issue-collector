@@ -3,7 +3,7 @@
 import { InputHTMLAttributes, forwardRef, useId } from "react";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  label?: string;
+  label?: React.ReactNode;
   error?: string;
   icon?: React.ReactNode;
 }
@@ -13,9 +13,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const generatedId = useId();
     const inputId = props.id ?? generatedId;
     return (
-      <div className="flex flex-col gap-1.5 w-full">
+      <div className="flex flex-col gap-2 w-full">
         {label ? (
-          <label htmlFor={inputId} className="text-sm font-semibold text-navy">
+          <label htmlFor={inputId} className="text-base text-navy">
             {label}
           </label>
         ) : null}

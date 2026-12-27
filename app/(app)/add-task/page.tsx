@@ -12,9 +12,7 @@ export default async function AddTaskPage() {
 
   return (
     <div>
-      <h1 className="text-[47px] lg:text-[61px] font-bold leading-[1.2] text-black mb-6 lg:mb-12">
-        Add Task
-      </h1>
+      <h1 className="text-page font-bold text-black mb-section">Add Task</h1>
       <AddTaskForm contacts={contacts} />
     </div>
   );

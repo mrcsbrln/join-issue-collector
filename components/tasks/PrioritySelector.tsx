@@ -85,7 +85,7 @@ export default function PrioritySelector({
   onChange,
 }: PrioritySelectorProps) {
   return (
-    <div className="flex gap-2 lg:gap-4 w-full">
+    <div className="flex gap-2 lg:gap-3 w-full">
       {PRIORITIES.map((p) => {
         const active = value === p.value;
         const Icon = ICONS[p.value];
@@ -94,10 +94,10 @@ export default function PrioritySelector({
             key={p.value}
             type="button"
             onClick={() => onChange(p.value)}
-            className={`flex-1 flex items-center justify-center gap-2 h-[41px] lg:h-auto lg:py-[16px] rounded-[10px] transition-all duration-100 cursor-pointer border-0 ${
+            className={`flex-1 flex items-center justify-center gap-1.5 sm:gap-2 h-12 text-sm sm:text-base rounded-control transition-all duration-100 cursor-pointer border-0 ${
               active
-                ? "text-white font-bold text-[16px] lg:text-[21px] lg:hover:shadow-[0_0_4px_rgba(0,0,0,0.1)]"
-                : "bg-white text-black font-normal text-[16px] lg:text-[20px] shadow-[0_0_4px_rgba(0,0,0,0.1)] lg:hover:shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+                ? "text-white font-semibold"
+                : "bg-white text-navy font-normal shadow-card hover:shadow-raised"
             }`}
             style={{ backgroundColor: active ? p.color : undefined }}
           >

@@ -97,13 +97,13 @@ export default function AssignedToDropdown({
       <div className="relative">
         {/* Trigger — always in flow, never pushes content */}
         {open ? (
-          <div className="flex items-center bg-white border border-blue border-b-0 rounded-t-[10px] px-4 py-[12px]">
+          <div className="flex items-center bg-white border border-blue border-b-0 rounded-t-control h-12 px-4">
             <input
               ref={inputRef}
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="flex-1 text-[16px] text-navy bg-transparent outline-none border-none"
+              className="flex-1 min-w-0 text-base text-navy bg-transparent outline-none border-none"
             />
             <button
               type="button"
@@ -120,9 +120,9 @@ export default function AssignedToDropdown({
           <button
             type="button"
             onClick={openDropdown}
-            className="flex items-center justify-between bg-white border border-border rounded-[10px] px-4 py-[12px] w-full cursor-pointer text-left transition-colors duration-100 hover:border-navy"
+            className="flex items-center justify-between bg-white border border-border rounded-control h-12 px-4 w-full cursor-pointer text-left transition-colors duration-100 hover:border-navy"
           >
-            <span className="text-[16px] text-navy">
+            <span className="text-base text-navy">
               Select contacts to assign
             </span>
             <ChevronIcon open={false} />
@@ -131,9 +131,9 @@ export default function AssignedToDropdown({
 
         {/* Dropdown list — absolute, overlays content below */}
         {open && (
-          <div className="absolute left-0 right-0 z-20 bg-white border border-blue border-t-0 rounded-b-[10px] max-h-[240px] overflow-y-auto shadow-[0_4px_6px_rgba(0,0,0,0.08)]">
+          <div className="absolute left-0 right-0 z-20 bg-white border border-blue border-t-0 rounded-b-control max-h-60 overflow-y-auto shadow-raised">
             {filtered.length === 0 && (
-              <p className="px-4 py-3 text-muted text-[16px]">
+              <p className="px-4 py-3 text-ink-soft text-base">
                 No contacts found
               </p>
             )}
@@ -142,7 +142,7 @@ export default function AssignedToDropdown({
                 key={contact.id}
                 type="button"
                 onClick={() => toggle(contact.id)}
-                className="flex items-center gap-4 w-full px-4 py-[7px] cursor-pointer border-0 text-left hover:bg-bg-app transition-colors duration-100"
+                className="flex items-center gap-4 w-full px-4 py-2 cursor-pointer border-0 text-left hover:bg-bg-app transition-colors duration-100"
               >
                 <Avatar
                   name={contact.name}
@@ -150,7 +150,7 @@ export default function AssignedToDropdown({
                   size="md"
                   filled
                 />
-                <span className="flex-1 text-[16px] text-navy">
+                <span className="flex-1 text-base text-navy">
                   {contact.name}
                 </span>
                 <Checkbox checked={value.includes(contact.id)} />

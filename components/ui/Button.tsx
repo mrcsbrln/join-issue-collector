@@ -1,56 +1,24 @@
 "use client";
 
 import { ButtonHTMLAttributes, forwardRef } from "react";
-
-type Variant = "primary" | "secondary" | "danger" | "ghost";
-type Size = "sm" | "md" | "lg";
+import { ButtonSize, ButtonVariant, buttonStyles } from "./buttonStyles";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: Variant;
-  size?: Size;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   loading?: boolean;
 }
 
-const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-navy text-white border-0 hover:bg-blue hover:shadow-raised active:bg-[#091931]",
-  secondary:
-    "bg-white text-navy border-2 border-navy hover:border-blue hover:text-blue hover:shadow-raised active:border-[#091931] active:text-[#091931]",
-  danger: "bg-error text-white border-0 hover:opacity-90 active:opacity-90",
-  ghost: "bg-transparent text-navy border-0 hover:bg-bg-app active:bg-bg-app",
-};
-
-const sizeClasses: Record<Size, string> = {
-  sm: "h-10 px-4 text-sm",
-  md: "h-12 px-6 text-base",
-  lg: "h-14 px-8 text-base",
-};
-
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    {
-      variant = "primary",
-      size = "md",
-      loading = false,
-      disabled,
-      className = "",
-      children,
-      ...props
-    },
+    { variant, size, loading = false, disabled, className, children, ...props },
     ref,
   ) => {
     return (
       <button
         ref={ref}
         disabled={disabled || loading}
-        className={[
-          "inline-flex items-center justify-center gap-2 font-semibold rounded-control",
-          "transition-all duration-100 cursor-pointer",
-          "disabled:opacity-50 disabled:cursor-not-allowed",
-          variantClasses[variant],
-          sizeClasses[size],
-          className,
-        ].join(" ")}
+        className={buttonStyles(variant, size, className)}
         {...props}
       >
         {loading ? (

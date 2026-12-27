@@ -3,7 +3,7 @@
 import { TextareaHTMLAttributes, forwardRef, useId } from "react";
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
-  label?: string;
+  label?: React.ReactNode;
   error?: string;
 }
 
@@ -12,12 +12,9 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const generatedId = useId();
     const textareaId = props.id ?? generatedId;
     return (
-      <div className="flex flex-col gap-1.5 w-full">
+      <div className="flex flex-col gap-2 w-full">
         {label ? (
-          <label
-            htmlFor={textareaId}
-            className="text-sm font-semibold text-navy"
-          >
+          <label htmlFor={textareaId} className="text-base text-navy">
             {label}
           </label>
         ) : null}
@@ -32,7 +29,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             ref={ref}
             className={[
               "w-full bg-transparent text-navy placeholder:text-muted",
-              "outline-none border-none text-base resize-none",
+              "block outline-none border-none text-base resize-none",
               className,
             ].join(" ")}
             rows={4}

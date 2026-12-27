@@ -66,9 +66,9 @@ const WandStarsIcon = () => (
 
 function AiGeneratedBadge() {
   return (
-    <div className="flex items-center gap-[8px]">
+    <div className="flex items-center gap-2">
       <WandStarsIcon />
-      <span className="bg-gradient-to-r from-[#9327ff] to-[#2ea1dc] bg-clip-text text-transparent text-[16px]">
+      <span className="bg-gradient-to-r from-[#9327ff] to-[#2ea1dc] bg-clip-text text-transparent text-sm font-medium">
         Ai-generated ticket
       </span>
     </div>
@@ -78,7 +78,7 @@ function AiGeneratedBadge() {
 function CreatorTypeBadge({ type }: { type: CreatorType }) {
   if (type === "external") {
     return (
-      <span className="flex items-center gap-[4px] bg-[#ebfc88] text-[#0b3681] text-[14px] px-[4px] h-[22px] rounded-[4px] shrink-0">
+      <span className="flex items-center gap-1 bg-[#ebfc88] text-[#0b3681] text-sm font-medium px-2 h-7 rounded-chip shrink-0">
         <svg
           width="14"
           height="14"
@@ -93,7 +93,7 @@ function CreatorTypeBadge({ type }: { type: CreatorType }) {
     );
   }
   return (
-    <span className="text-white text-[14px] px-3 py-1 rounded-[8px] shrink-0 bg-[#42526E]">
+    <span className="text-white text-sm font-medium px-3 py-1 rounded-chip shrink-0 bg-ink-soft">
       Intern
     </span>
   );
@@ -103,7 +103,7 @@ function CategoryBadge({ category }: { category: string }) {
   const isTechnical = category === "Technical Task";
   return (
     <span
-      className={`text-white text-[16px] px-4 py-1 rounded-[8px] shrink-0 ${isTechnical ? "bg-[#1FD7C1]" : "bg-[#0038FF]"}`}
+      className={`text-white text-sm font-medium px-3 py-1 rounded-chip shrink-0 ${isTechnical ? "bg-[#1FD7C1]" : "bg-[#0038FF]"}`}
     >
       {category}
     </span>
@@ -165,7 +165,7 @@ export default function TaskDetailModal({
   }
 
   const mailtoHref = buildMailtoHref(currentTask.creator_email ?? "");
-  const maxW = isEditing ? "max-w-[1125px]" : "max-w-[530px]";
+  const maxW = isEditing ? "max-w-[1040px]" : "max-w-[540px]";
 
   return (
     <>
@@ -177,19 +177,20 @@ export default function TaskDetailModal({
         <div className="flex min-h-full items-start lg:items-center justify-center p-2 lg:p-8">
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`bg-white rounded-[30px] shadow-[0_0_4px_rgba(0,0,0,0.1)] w-full ${maxW} relative transition-all duration-100`}
+            className={`bg-white rounded-panel shadow-modal w-full ${maxW} relative transition-all duration-100`}
           >
-            <div className="px-5 py-6 lg:px-[40px] lg:py-[48px]">
+            <div className="px-5 py-6 lg:p-10">
               {isEditing ? (
                 <>
-                  <div className="flex items-center justify-between mb-6 lg:mb-10">
-                    <h2 className="text-[24px] lg:text-[61px] font-bold leading-[1.2] text-black">
+                  <div className="flex items-center justify-between mb-6 lg:mb-8">
+                    <h2 className="text-heading font-bold text-black">
                       Edit Task
                     </h2>
                     <button
                       type="button"
                       onClick={() => setIsEditing(false)}
-                      className="text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent shrink-0"
+                      aria-label="Close"
+                      className="flex items-center justify-center size-11 -m-2.5 text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent shrink-0"
                     >
                       <CloseIcon />
                     </button>
@@ -214,27 +215,30 @@ export default function TaskDetailModal({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent shrink-0"
+                      aria-label="Close"
+                      className="flex items-center justify-center size-11 -m-2.5 text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent shrink-0"
                     >
                       <CloseIcon />
                     </button>
                   </div>
 
                   {/* Title */}
-                  <h2 className="text-[22px] lg:text-[61px] font-bold leading-[1.2] text-black wrap-break-word">
+                  <h2 className="text-heading font-bold text-black wrap-break-word">
                     {currentTask.title}
                   </h2>
 
                   {/* Description */}
                   {currentTask.description && (
-                    <p className="text-[16px] lg:text-[20px] text-black leading-[1.4] wrap-break-word">
+                    <p className="text-base text-black leading-relaxed wrap-break-word">
                       {currentTask.description}
                     </p>
                   )}
 
                   {/* Due date */}
-                  <div className="flex gap-[25px] items-start text-[16px] lg:text-[20px]">
-                    <span className="text-navy shrink-0">Due date:</span>
+                  <div className="flex gap-4 items-start text-base">
+                    <span className="text-ink-soft w-20 shrink-0">
+                      Due date:
+                    </span>
                     <span className="text-black">
                       {currentTask.due_date
                         ? currentTask.due_date.split("-").reverse().join("/")
@@ -243,16 +247,20 @@ export default function TaskDetailModal({
                   </div>
 
                   {/* Priority */}
-                  <div className="flex gap-[25px] items-center text-[16px] lg:text-[20px]">
-                    <span className="text-navy shrink-0">Priority:</span>
+                  <div className="flex gap-4 items-center text-base">
+                    <span className="text-ink-soft w-20 shrink-0">
+                      Priority:
+                    </span>
                     <PriorityBadge priority={currentTask.priority} />
                   </div>
 
                   {/* Creator */}
                   {currentTask.creator_email && (
-                    <div className="flex flex-col gap-1 text-[16px] lg:text-[20px]">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-navy shrink-0">Creator:</span>
+                    <div className="flex flex-col gap-2 text-base">
+                      <div className="flex items-center gap-x-4 gap-y-1 flex-wrap">
+                        <span className="text-ink-soft w-20 shrink-0">
+                          Creator:
+                        </span>
                         {currentTask.creator_type && (
                           <CreatorTypeBadge type={currentTask.creator_type} />
                         )}
@@ -260,37 +268,38 @@ export default function TaskDetailModal({
                           {currentTask.creator_email}
                         </span>
                       </div>
-                      {currentTask.creator_type === "external" && mailtoHref && (
-                        <a
-                          href={mailtoHref}
-                          className="flex items-center gap-[4px] text-[#42526e] hover:text-[#2a3647] transition-colors duration-100 self-start"
-                        >
-                          <svg
-                            width="18"
-                            height="16"
-                            viewBox="0 0 24 20"
-                            fill="currentColor"
-                            aria-hidden="true"
+                      {currentTask.creator_type === "external" &&
+                        mailtoHref && (
+                          <a
+                            href={mailtoHref}
+                            className="flex items-center gap-1.5 text-ink-soft hover:text-navy transition-colors duration-100 self-start"
                           >
-                            <path d="M22 0H2C.9 0 0 .9 0 2v16c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2zm0 4l-10 6L2 4V2l10 6 10-6v2z" />
-                          </svg>
-                          <span className="text-[16px]">E-mail</span>
-                        </a>
-                      )}
+                            <svg
+                              width="18"
+                              height="16"
+                              viewBox="0 0 24 20"
+                              fill="currentColor"
+                              aria-hidden="true"
+                            >
+                              <path d="M22 0H2C.9 0 0 .9 0 2v16c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2zm0 4l-10 6L2 4V2l10 6 10-6v2z" />
+                            </svg>
+                            <span className="text-base">E-mail</span>
+                          </a>
+                        )}
                     </div>
                   )}
 
                   {/* Assigned To */}
                   {currentTask.contacts.length > 0 && (
                     <div className="flex flex-col gap-2">
-                      <span className="text-[16px] lg:text-[20px] text-navy">
+                      <span className="text-base text-ink-soft">
                         Assigned To:
                       </span>
                       <div className="flex flex-col gap-1">
                         {currentTask.contacts.map((contact) => (
                           <div
                             key={contact.id}
-                            className="flex items-center gap-4 px-4 py-[7px]"
+                            className="flex items-center gap-3 py-1.5"
                           >
                             <Avatar
                               name={contact.name}
@@ -298,7 +307,7 @@ export default function TaskDetailModal({
                               size="sm"
                               filled
                             />
-                            <span className="text-[16px] lg:text-[20px] text-black">
+                            <span className="text-base text-black">
                               {contact.name}
                             </span>
                           </div>
@@ -310,14 +319,12 @@ export default function TaskDetailModal({
                   {/* Subtasks */}
                   {subtasks.length > 0 && (
                     <div className="flex flex-col gap-2">
-                      <span className="text-[16px] lg:text-[20px] text-navy">
-                        Subtasks
-                      </span>
+                      <span className="text-base text-ink-soft">Subtasks</span>
                       <div className="flex flex-col gap-1">
                         {subtasks.map((sub) => (
                           <label
                             key={sub.id}
-                            className="flex items-center gap-4 px-4 py-[6px] cursor-pointer rounded-[10px] hover:bg-bg-app transition-colors duration-100"
+                            className="flex items-center gap-3 -mx-3 px-3 py-2 cursor-pointer rounded-control hover:bg-bg-app transition-colors duration-100"
                           >
                             <input
                               type="checkbox"
@@ -328,7 +335,7 @@ export default function TaskDetailModal({
                               className="size-4 accent-navy cursor-pointer shrink-0"
                             />
                             <span
-                              className={`text-[16px] text-black ${sub.completed ? "line-through text-muted" : ""}`}
+                              className={`text-base ${sub.completed ? "line-through text-ink-soft" : "text-black"}`}
                             >
                               {sub.title}
                             </span>
@@ -343,19 +350,19 @@ export default function TaskDetailModal({
                     <button
                       type="button"
                       onClick={onDelete}
-                      className="flex items-center gap-2 text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent px-2 py-1"
+                      className="flex items-center gap-2 text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent px-2 h-11"
                     >
                       <TrashIcon />
-                      <span className="text-[16px]">Delete</span>
+                      <span className="text-base">Delete</span>
                     </button>
                     <div className="w-px h-6 bg-border shrink-0" />
                     <button
                       type="button"
                       onClick={() => setIsEditing(true)}
-                      className="flex items-center gap-2 text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent px-2 py-1"
+                      className="flex items-center gap-2 text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent px-2 h-11"
                     >
                       <EditIcon />
-                      <span className="text-[16px]">Edit</span>
+                      <span className="text-base">Edit</span>
                     </button>
                   </div>
                 </div>
