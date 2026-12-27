@@ -94,12 +94,12 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-bg-app flex flex-col">
-      <header className="px-2 lg:px-8 py-6">
+      <header className="px-gutter py-6">
         <JoinLogo width={80} />
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-2 py-8">
-        <div className="bg-white rounded-[30px] shadow-card w-full max-w-120 px-5 py-8 lg:px-12 lg:py-10">
+      <main className="flex-1 flex items-center justify-center px-4 py-8">
+        <div className="bg-white rounded-panel shadow-card w-full max-w-120 px-5 py-8 lg:px-12 lg:py-10">
           <div className="flex items-center justify-center gap-4 mb-2">
             <Link
               href="/login"
@@ -107,9 +107,9 @@ export default function RegisterPage() {
             >
               <ArrowLeftIcon />
             </Link>
-            <h1 className="text-4xl font-bold text-navy">Sign up</h1>
+            <h1 className="text-page font-bold text-navy">Sign up</h1>
           </div>
-          <div className="w-28 h-0.5 bg-blue mx-auto mt-2 mb-8" />
+          <div className="w-20 h-0.5 bg-blue mx-auto mt-3 mb-8" />
 
           <form
             onSubmit={handleSubmit}
@@ -162,7 +162,7 @@ export default function RegisterPage() {
                 I accept the{" "}
                 <Link
                   href="/privacy-policy"
-                  className="text-blue hover:underline"
+                  className="text-blue-hover hover:underline"
                 >
                   Privacy policy
                 </Link>
@@ -198,13 +198,13 @@ export default function RegisterPage() {
       <footer className="flex items-center justify-center gap-6 py-6">
         <Link
           href="/privacy-policy"
-          className="text-muted text-sm hover:text-navy transition-colors duration-100"
+          className="text-ink-soft text-sm py-2 hover:text-navy transition-colors duration-100"
         >
           Privacy Policy
         </Link>
         <Link
           href="/legal-notice"
-          className="text-muted text-sm hover:text-navy transition-colors duration-100"
+          className="text-ink-soft text-sm py-2 hover:text-navy transition-colors duration-100"
         >
           Legal notice
         </Link>

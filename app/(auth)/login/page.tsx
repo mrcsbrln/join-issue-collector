@@ -6,6 +6,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import JoinLogo from "@/components/ui/JoinLogo";
 import Button from "@/components/ui/Button";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 import Input from "@/components/ui/Input";
 import { EnvelopeIcon, LockIcon } from "@/components/ui/icons";
 
@@ -47,22 +48,22 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-bg-app flex flex-col">
-      <header className="flex items-center justify-between px-2 lg:px-8 py-6">
+      <header className="flex items-center justify-between px-gutter py-6">
         <JoinLogo width={80} />
         <div className="flex items-center gap-4">
           <span className="text-navy text-base hidden sm:block">
             Not a Join user?
           </span>
-          <Link href="/register">
-            <Button variant="primary">Sign up</Button>
+          <Link href="/register" className={buttonStyles()}>
+            Sign up
           </Link>
         </div>
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-2 py-8">
-        <div className="bg-white rounded-[30px] shadow-card w-full max-w-120 px-5 py-8 lg:px-12 lg:py-10">
-          <h1 className="text-4xl font-bold text-navy text-center">Log in</h1>
-          <div className="w-28 h-0.5 bg-blue mx-auto mt-2 mb-8" />
+      <main className="flex-1 flex items-center justify-center px-4 py-8">
+        <div className="bg-white rounded-panel shadow-card w-full max-w-120 px-5 py-8 lg:px-12 lg:py-10">
+          <h1 className="text-page font-bold text-navy text-center">Log in</h1>
+          <div className="w-20 h-0.5 bg-blue mx-auto mt-3 mb-8" />
 
           <form
             onSubmit={handleLogin}
@@ -114,13 +115,13 @@ export default function LoginPage() {
       <footer className="flex items-center justify-center gap-6 py-6">
         <Link
           href="/privacy-policy"
-          className="text-muted text-sm hover:text-navy transition-colors duration-100"
+          className="text-ink-soft text-sm py-2 hover:text-navy transition-colors duration-100"
         >
           Privacy Policy
         </Link>
         <Link
           href="/legal-notice"
-          className="text-muted text-sm hover:text-navy transition-colors duration-100"
+          className="text-ink-soft text-sm py-2 hover:text-navy transition-colors duration-100"
         >
           Legal notice
         </Link>

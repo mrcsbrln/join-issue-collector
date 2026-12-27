@@ -4,18 +4,14 @@ import BackButton from "@/components/ui/BackButton";
 export default function PrivacyPolicyPage() {
   return (
     <StaticPageShell>
-      <div className="flex items-start justify-between mb-8 lg:mb-[35px]">
-        <h1 className="text-[47px] lg:text-[61px] font-bold leading-[1.2] text-black">
-          Privacy Policy
-        </h1>
+      <div className="flex items-center justify-between max-w-3xl mb-section">
+        <h1 className="text-page font-bold text-black">Privacy Policy</h1>
         <BackButton />
       </div>
 
-      <div className="flex flex-col gap-[35px] max-w-[1014px] text-black text-[16px] leading-[1.2]">
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[27px] font-bold leading-[1.2]">
-            Data Collection
-          </h2>
+      <div className="flex flex-col gap-10 max-w-3xl text-black text-base leading-relaxed">
+        <div className="flex flex-col gap-3">
+          <h2 className="text-heading font-bold">Data Collection</h2>
           <p>
             Join is a student project built for educational purposes. Registered
             users provide their name, email address, and optionally a phone
@@ -31,10 +27,8 @@ export default function PrivacyPolicyPage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[27px] font-bold leading-[1.2]">
-            Data Storage &amp; Hosting
-          </h2>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-heading font-bold">Data Storage &amp; Hosting</h2>
           <p>
             All data is stored in a <span className="font-bold">Supabase</span>{" "}
             PostgreSQL database hosted in{" "}
@@ -53,8 +47,8 @@ export default function PrivacyPolicyPage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[27px] font-bold leading-[1.2]">
+        <div className="flex flex-col gap-3">
+          <h2 className="text-heading font-bold">
             AI Processing (Issue Collector)
           </h2>
           <p>
@@ -78,7 +72,7 @@ export default function PrivacyPolicyPage() {
               href="https://mistral.ai/terms/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#29abe2] hover:underline"
+              className="text-blue-hover hover:underline"
             >
               terms of service
             </a>
@@ -88,10 +82,8 @@ export default function PrivacyPolicyPage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[27px] font-bold leading-[1.2]">
-            Cookies &amp; Session Data
-          </h2>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-heading font-bold">Cookies &amp; Session Data</h2>
           <p>
             Join uses HTTP-only cookies to manage authentication sessions via
             Supabase Auth. These cookies are strictly necessary for the
@@ -100,8 +92,8 @@ export default function PrivacyPolicyPage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[27px] font-bold leading-[1.2]">Server Logs</h2>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-heading font-bold">Server Logs</h2>
           <p>
             Vercel automatically collects standard server access logs, which may
             include your IP address, browser type, and request timestamps. These
@@ -110,8 +102,8 @@ export default function PrivacyPolicyPage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[27px] font-bold leading-[1.2]">Your Rights</h2>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-heading font-bold">Your Rights</h2>
           <p>
             Under GDPR you have the right to access, correct, or delete your
             personal data at any time. Since Join is an educational project not
@@ -120,7 +112,7 @@ export default function PrivacyPolicyPage() {
             for any data-related questions, please contact us at{" "}
             <a
               href="mailto:info@marcus-hartmann.net"
-              className="text-[#29abe2] hover:underline"
+              className="text-blue-hover hover:underline"
             >
               info@marcus-hartmann.net
             </a>

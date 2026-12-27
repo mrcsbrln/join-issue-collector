@@ -1,5 +1,6 @@
 import Link from "next/link";
 import JoinLogo from "@/components/ui/JoinLogo";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 
 export default function NotFound() {
   return (
@@ -10,21 +11,16 @@ export default function NotFound() {
 
       <div className="flex flex-col items-center justify-center flex-1 px-4 gap-8">
         <div className="flex flex-col items-center gap-2">
-          <span className="text-[160px] lg:text-[220px] font-bold leading-none text-navy select-none">
+          <span className="text-[clamp(8rem,6.667rem+6.667vw,12rem)] font-bold leading-none text-navy select-none">
             4<span className="text-blue">0</span>4
           </span>
-          <h1 className="text-[27px] lg:text-[36px] font-bold text-navy leading-[1.2]">
-            Page not found
-          </h1>
-          <p className="text-[16px] text-muted leading-[1.2] text-center max-w-[380px] mt-1">
+          <h1 className="text-heading font-bold text-navy">Page not found</h1>
+          <p className="text-base text-ink-soft text-center max-w-[380px] mt-1">
             This page doesn&apos;t exist or has been moved.
           </p>
         </div>
 
-        <Link
-          href="/summary"
-          className="bg-blue text-white text-[20px] leading-[1.2] flex items-center gap-2 h-[56px] px-6 rounded cursor-pointer hover:bg-blue-hover transition-colors duration-100"
-        >
+        <Link href="/summary" className={buttonStyles("accent", "lg")}>
           Go to Board
           <svg
             width="20"
@@ -41,13 +37,13 @@ export default function NotFound() {
       <footer className="pb-10 flex items-center justify-center gap-0">
         <Link
           href="/privacy-policy"
-          className="text-[16px] leading-[1.2] text-muted px-2 py-2 hover:text-navy transition-colors duration-100"
+          className="text-sm text-ink-soft px-3 py-2 hover:text-navy transition-colors duration-100"
         >
           Privacy Policy
         </Link>
         <Link
           href="/legal-notice"
-          className="text-[16px] leading-[1.2] text-muted px-2 py-2 hover:text-navy transition-colors duration-100"
+          className="text-sm text-ink-soft px-3 py-2 hover:text-navy transition-colors duration-100"
         >
           Legal notice
         </Link>

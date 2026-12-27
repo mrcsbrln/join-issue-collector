@@ -1,5 +1,6 @@
 import Link from "next/link";
 import JoinLogo from "@/components/ui/JoinLogo";
+import { buttonStyles } from "@/components/ui/buttonStyles";
 
 function WorkIcon() {
   return (
@@ -59,7 +60,7 @@ function TeamIcon() {
 
 export default function WelcomePage() {
   return (
-    <main className="min-h-screen bg-[#2a3647] flex flex-col">
+    <main className="min-h-screen bg-navy flex flex-col">
       {/* Logo */}
       <div className="px-8 pt-8 lg:absolute lg:top-8 lg:left-8">
         <JoinLogo width={60} variant="light" />
@@ -69,62 +70,60 @@ export default function WelcomePage() {
       <div className="flex-1 flex flex-col justify-center px-4 py-6 lg:items-center lg:p-4">
         {/* "Not a Join user?" — mobile only, grouped with card so they center together */}
         <div className="lg:hidden flex items-center justify-center gap-4 pb-4">
-          <span className="text-[16px] leading-[1.2] text-white">
-            Not a Join user?
-          </span>
+          <span className="text-base text-white">Not a Join user?</span>
           <Link
             href="/register"
-            className="text-[19px] leading-[1.2] text-white hover:opacity-70 transition-opacity duration-100"
+            className="text-base font-semibold text-white hover:opacity-70 transition-opacity duration-100"
           >
             Sign up
           </Link>
         </div>
 
-        <div className="bg-white rounded-[30px] shadow-[0px_0px_10px_3px_rgba(0,0,0,0.08)] w-full max-w-[789px] mx-auto px-5 py-10 lg:px-[56px] lg:py-[56px]">
-          <div className="flex flex-col gap-10 lg:gap-[56px] items-center lg:items-start">
+        <div className="bg-white rounded-panel shadow-modal w-full max-w-[720px] mx-auto px-5 py-10 lg:p-14">
+          <div className="flex flex-col gap-10 lg:gap-12 items-center lg:items-start">
             {/* Heading */}
-            <div className="flex flex-col gap-5 lg:gap-[24px] items-center w-full">
-              <div className="flex flex-col gap-4 items-center">
-                <h1 className="font-bold text-[40px] leading-[1.2] text-[#2a3647] text-center">
+            <div className="flex flex-col gap-5 items-center w-full">
+              <div className="flex flex-col gap-3 items-center">
+                <h1 className="font-bold text-page text-navy text-center">
                   Welcome
                 </h1>
-                <div className="h-[2px] w-[100px] lg:w-[120px] bg-[#29abe2]" />
+                <div className="h-0.5 w-20 bg-blue" />
               </div>
-              <p className="text-[16px] lg:text-[23px] leading-[1.2] text-[#42526e] lg:text-[#2a3647] text-center max-w-[645px]">
+              <p className="text-base lg:text-lg text-ink-soft text-center max-w-[34rem]">
                 Pick the option that suits your role: create a request as a
                 stakeholder or log in if you&apos;re part of the team.
               </p>
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-col lg:flex-row gap-14 lg:gap-[64px] items-center lg:items-end lg:justify-center w-full">
+            <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-center lg:items-end lg:justify-center w-full">
               {/* Stakeholder */}
-              <div className="flex flex-col gap-4 lg:gap-[24px] items-center lg:items-start">
+              <div className="flex flex-col gap-4 items-center">
                 <div className="flex gap-2 items-center">
                   <WorkIcon />
-                  <span className="text-[18px] lg:text-[23px] leading-[1.2] text-[#2a3647] lg:whitespace-nowrap">
+                  <span className="text-lg text-navy lg:whitespace-nowrap">
                     Are you a stakeholder?
                   </span>
                 </div>
                 <Link
                   href="/stakeholder"
-                  className="bg-[#2a3647] text-white text-[16px] lg:text-[23px] leading-[1.2] px-6 py-[15px] lg:px-[18px] lg:py-[10px] rounded-[8px] cursor-pointer hover:bg-[#29abe2] transition-colors duration-100 w-[240px] lg:w-auto text-center"
+                  className={buttonStyles("primary", "md", "w-60 lg:w-full")}
                 >
                   Create request
                 </Link>
               </div>
 
               {/* Team member */}
-              <div className="flex flex-col gap-4 lg:gap-[24px] items-center lg:items-start">
+              <div className="flex flex-col gap-4 items-center">
                 <div className="flex gap-2 items-center">
                   <TeamIcon />
-                  <span className="text-[18px] lg:text-[23px] leading-[1.2] text-[#2a3647] lg:whitespace-nowrap">
+                  <span className="text-lg text-navy lg:whitespace-nowrap">
                     Are you a team member?
                   </span>
                 </div>
                 <Link
                   href="/login"
-                  className="bg-white border border-[#2a3647] text-[#2a3647] text-[16px] lg:text-[19px] leading-[1.2] px-6 py-[15px] lg:px-[18px] lg:py-[12px] rounded-[8px] cursor-pointer hover:border-[#29abe2] hover:text-[#29abe2] transition-colors duration-100 w-[240px] lg:w-auto lg:h-[48px] flex items-center justify-center"
+                  className={buttonStyles("secondary", "md", "w-60 lg:w-full")}
                 >
                   Member log in
                 </Link>
@@ -138,13 +137,13 @@ export default function WelcomePage() {
       <footer className="mt-auto flex items-center justify-center gap-0 pb-10 pt-2">
         <Link
           href="/privacy-policy"
-          className="text-[16px] leading-[1.2] text-white px-2 py-2 hover:opacity-70 transition-opacity duration-100"
+          className="text-sm text-white px-3 py-2 hover:opacity-70 transition-opacity duration-100"
         >
           Privacy Policy
         </Link>
         <Link
           href="/legal-notice"
-          className="text-[16px] leading-[1.2] text-white px-2 py-2 hover:opacity-70 transition-opacity duration-100"
+          className="text-sm text-white px-3 py-2 hover:opacity-70 transition-opacity duration-100"
         >
           Legal Notice
         </Link>

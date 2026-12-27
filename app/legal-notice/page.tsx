@@ -2,38 +2,36 @@ import StaticPageShell from "@/components/layout/StaticPageShell";
 import BackButton from "@/components/ui/BackButton";
 
 function Join() {
-  return <span className="text-[#29abe2]">Join</span>;
+  return <span className="text-blue">Join</span>;
 }
 
 function DevAkademie() {
-  return <span className="text-[#29abe2]">Developer Akademie GmbH</span>;
+  return <span className="text-blue">Developer Akademie GmbH</span>;
 }
 
 export default function LegalNoticePage() {
   return (
     <StaticPageShell>
-      <div className="flex items-start justify-between mb-8 lg:mb-[35px]">
-        <h1 className="text-[47px] lg:text-[61px] font-bold leading-[1.2] text-black">
-          Legal Notice
-        </h1>
+      <div className="flex items-center justify-between max-w-3xl mb-section">
+        <h1 className="text-page font-bold text-black">Legal Notice</h1>
         <BackButton />
       </div>
 
-      <div className="flex flex-col gap-[35px] max-w-[1014px] text-black text-[16px] leading-[1.2]">
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[27px] font-bold leading-[1.2]">Imprint</h2>
+      <div className="flex flex-col gap-10 max-w-3xl text-black text-base leading-relaxed">
+        <div className="flex flex-col gap-3">
+          <h2 className="text-heading font-bold">Imprint</h2>
           <ul className="list-disc pl-6 flex flex-col gap-1">
             <li>Marcus Hartmann</li>
             <li>Chodowieckistr. 25</li>
             <li>10405 Berlin, Germany</li>
           </ul>
           <div>
-            <p className="text-[20px] font-bold leading-[1.2] mb-1">Contact</p>
+            <p className="text-xl font-bold mb-1">Contact</p>
             <p>
               Email:{" "}
               <a
                 href="mailto:info@marcus-hartmann.net"
-                className="text-[#29abe2] hover:underline"
+                className="text-blue-hover hover:underline"
               >
                 info@marcus-hartmann.net
               </a>
@@ -41,10 +39,8 @@ export default function LegalNoticePage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[20px] font-bold leading-[1.2]">
-            Acceptance of terms
-          </h2>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-xl font-bold">Acceptance of terms</h2>
           <p>
             By accessing and using <Join /> (Product), you acknowledge and agree
             to the following terms and conditions, and any policies, guidelines,
@@ -54,8 +50,8 @@ export default function LegalNoticePage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[20px] font-bold leading-[1.2]">
+        <div className="flex flex-col gap-3">
+          <h2 className="text-xl font-bold">
             Scope and ownership of the product
           </h2>
           <p>
@@ -73,10 +69,8 @@ export default function LegalNoticePage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[20px] font-bold leading-[1.2]">
-            Proprietary rights
-          </h2>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-xl font-bold">Proprietary rights</h2>
           <p>
             Aside from the design owned by <DevAkademie />, we, the listed
             students, retain all proprietary rights in <Join />, including any
@@ -85,10 +79,8 @@ export default function LegalNoticePage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[20px] font-bold leading-[1.2]">
-            Use of the product
-          </h2>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-xl font-bold">Use of the product</h2>
           <p>
             <Join /> is intended to be used for lawful purposes only, in
             accordance with all applicable laws and regulations. Any use of{" "}
@@ -98,8 +90,8 @@ export default function LegalNoticePage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[20px] font-bold leading-[1.2]">
+        <div className="flex flex-col gap-3">
+          <h2 className="text-xl font-bold">
             Disclaimer of warranties and limitation of liability
           </h2>
           <p>
@@ -116,8 +108,8 @@ export default function LegalNoticePage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
-          <h2 className="text-[20px] font-bold leading-[1.2]">Indemnity</h2>
+        <div className="flex flex-col gap-3">
+          <h2 className="text-xl font-bold">Indemnity</h2>
           <p>
             You agree to indemnify, defend and hold harmless us, the listed
             students, the <DevAkademie />, and our affiliates, partners,
@@ -130,7 +122,7 @@ export default function LegalNoticePage() {
             For any questions or notices, please contact us at{" "}
             <a
               href="mailto:info@marcus-hartmann.net"
-              className="text-[#29abe2] hover:underline"
+              className="text-blue-hover hover:underline"
             >
               info@marcus-hartmann.net
             </a>
