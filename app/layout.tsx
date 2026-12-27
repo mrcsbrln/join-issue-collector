@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://join.marcus-hartmann.net"),
@@ -22,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className="h-full">
-      <body className={`${inter.className} min-h-full`}>
+    <html lang="de" className={`${inter.variable} h-full`}>
+      <body className="min-h-full font-sans">
         <div className="landscape-block hidden">
           Bitte drehe dein Gerät in den Hochformat-Modus.
         </div>

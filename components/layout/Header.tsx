@@ -56,7 +56,7 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 lg:left-[232px] right-0 h-[96px] bg-white z-30 flex items-center justify-between pl-2 lg:pl-[116px] pr-2 lg:pr-[40px] drop-shadow-[0px_4px_2px_rgba(0,0,0,0.1)]">
+    <header className="fixed top-0 left-0 lg:left-[232px] right-0 h-[96px] bg-white z-30 flex items-center justify-between px-gutter drop-shadow-[0px_4px_2px_rgba(0,0,0,0.1)]">
       <JoinLogo width={55} variant="dark" className="lg:hidden" />
       <span className="hidden lg:block text-[20px] font-normal text-black">
         Kanban Project Management Tool
@@ -80,7 +80,7 @@ export default function Header() {
         <div className="relative">
           <button
             onClick={toggleMenu}
-            className="rounded-full focus:outline-none"
+            className="rounded-full"
             aria-label="User menu"
           >
             {profile ? (
@@ -99,7 +99,7 @@ export default function Header() {
             <>
               <div className="fixed inset-0 z-10" onClick={closeMenu} />
               <div
-                className="fixed top-[96px] right-2 lg:right-[40px] z-20 bg-navy rounded-tl-[20px] rounded-br-[20px] rounded-bl-[20px] shadow-[0_0_4px_rgba(0,0,0,0.1)] p-[10px] overflow-hidden"
+                className="fixed top-[96px] right-gutter z-20 bg-navy rounded-tl-[20px] rounded-br-[20px] rounded-bl-[20px] shadow-[0_0_4px_rgba(0,0,0,0.1)] p-[10px] overflow-hidden"
                 style={{
                   animation: menuClosing
                     ? "slide-out-right 140ms ease-in forwards"
