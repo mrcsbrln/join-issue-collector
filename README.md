@@ -51,7 +51,7 @@ A collaborative Kanban board with a built-in AI issue collector. Stakeholders ca
 | Language            | TypeScript                               |
 | Styling             | Tailwind CSS                             |
 | Database / Auth     | Supabase (PostgreSQL + RLS)              |
-| App Hosting         | Vercel                                   |
+| App Hosting         | Vercel (Functions in Frankfurt, EU)      |
 | Workflow Automation | n8n (self-hosted, Hetzner Nuremberg, EU) |
 | AI Model            | Mistral AI (`mistral-small-latest`)      |
 | Drag & Drop         | @hello-pangea/dnd                        |
