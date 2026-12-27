@@ -12,7 +12,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const generatedId = useId();
     const textareaId = props.id ?? generatedId;
     return (
-      <div className="flex flex-col gap-1 w-full">
+      <div className="flex flex-col gap-1.5 w-full">
         {label ? (
           <label
             htmlFor={textareaId}
@@ -23,7 +23,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         ) : null}
         <div
           className={[
-            "w-full px-4 py-3 bg-white rounded-[10px] border transition-all duration-100",
+            "w-full px-4 py-3 bg-white rounded-control border transition-all duration-100",
             error ? "border-error" : "border-border focus-within:border-blue",
           ].join(" ")}
         >

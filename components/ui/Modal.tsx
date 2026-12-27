@@ -48,7 +48,7 @@ export default function Modal({
       <div
         ref={dialogRef}
         className={[
-          "bg-white rounded-[30px] shadow-modal w-full max-h-[90vh] overflow-y-auto",
+          "bg-white rounded-panel shadow-modal w-full max-h-[90vh] overflow-y-auto",
           className,
         ].join(" ")}
         role="dialog"

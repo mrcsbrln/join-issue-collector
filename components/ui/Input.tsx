@@ -13,7 +13,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const generatedId = useId();
     const inputId = props.id ?? generatedId;
     return (
-      <div className="flex flex-col gap-1 w-full">
+      <div className="flex flex-col gap-1.5 w-full">
         {label ? (
           <label htmlFor={inputId} className="text-sm font-semibold text-navy">
             {label}
@@ -21,7 +21,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         ) : null}
         <div
           className={[
-            "flex items-center gap-2 w-full px-4 py-3 bg-white rounded-[10px]",
+            "flex items-center gap-2 w-full h-12 px-4 bg-white rounded-control",
             "border transition-all duration-100",
             error ? "border-error" : "border-border focus-within:border-blue",
           ].join(" ")}
@@ -30,7 +30,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             ref={ref}
             className={[
-              "flex-1 bg-transparent text-navy placeholder:text-muted",
+              "flex-1 min-w-0 bg-transparent text-navy placeholder:text-muted",
               "outline-none border-none text-base",
               className,
             ].join(" ")}
