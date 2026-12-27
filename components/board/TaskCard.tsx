@@ -16,7 +16,7 @@ function CategoryBadge({ category }: { category: string }) {
   const isTechnical = category === "Technical Task";
   return (
     <span
-      className={`text-white text-[16px] px-4 py-1 rounded-[8px] ${isTechnical ? "bg-[#1FD7C1]" : "bg-[#0038FF]"}`}
+      className={`text-white text-sm font-medium px-3 py-1 rounded-chip whitespace-nowrap ${isTechnical ? "bg-[#1FD7C1]" : "bg-[#0038FF]"}`}
     >
       {category}
     </span>
@@ -138,7 +138,7 @@ export default function TaskCard({
           {...provided.draggableProps}
           {...provided.dragHandleProps}
           onClick={onSelect}
-          className={`bg-white rounded-[24px] p-4 flex flex-col gap-6 cursor-pointer select-none transition-all duration-100 ${snapshot.isDragging ? "shadow-[0_8px_16px_rgba(0,0,0,0.15)] rotate-[5deg]" : "shadow-[0_0_5px_rgba(0,0,0,0.08)] hover:shadow-[0_0_10px_3px_rgba(0,0,0,0.08)]"}`}
+          className={`bg-white rounded-card p-4 flex flex-col gap-4 cursor-pointer select-none transition-[box-shadow,rotate] duration-100 ${snapshot.isDragging ? "shadow-modal rotate-[5deg]" : "shadow-card hover:shadow-raised"}`}
         >
           <div className="flex items-start justify-between gap-2">
             <CategoryBadge category={task.category} />
@@ -146,7 +146,7 @@ export default function TaskCard({
               <button
                 type="button"
                 onClick={toggleMoveMenu}
-                className="flex items-center justify-center size-[28px] text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent"
+                className="flex items-center justify-center size-11 -my-2 -mr-3 text-navy hover:text-blue transition-colors duration-100 cursor-pointer border-0 bg-transparent"
                 aria-label="Move task"
               >
                 <ChevronRightIcon />
@@ -160,13 +160,13 @@ export default function TaskCard({
                       setShowMoveMenu(false);
                     }}
                   />
-                  <div className="absolute top-8 right-0 z-[30] bg-white rounded-[12px] shadow-[0_4px_12px_rgba(0,0,0,0.15)] py-1 min-w-[160px]">
+                  <div className="absolute top-10 right-0 z-[30] bg-white rounded-control shadow-raised py-1 min-w-[160px]">
                     {moveOptions.map((s) => (
                       <button
                         key={s}
                         type="button"
                         onClick={(e) => handleMoveSelect(e, s)}
-                        className="w-full text-left px-4 py-2 text-[14px] text-navy hover:bg-bg-app transition-colors duration-100 cursor-pointer border-0 bg-transparent"
+                        className="w-full text-left whitespace-nowrap px-4 py-3 text-base text-navy hover:bg-bg-app transition-colors duration-100 cursor-pointer border-0 bg-transparent"
                       >
                         {COLUMN_LABELS[s]}
                       </button>
@@ -177,12 +177,12 @@ export default function TaskCard({
             </div>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <p className="font-bold text-[16px] text-navy leading-[1.2]">
+          <div className="flex flex-col gap-1.5">
+            <p className="font-bold text-base leading-snug tracking-[-0.01em] text-navy wrap-break-word">
               {task.title}
             </p>
             {task.description && (
-              <p className="text-[16px] text-muted leading-[1.2] line-clamp-2">
+              <p className="text-sm leading-normal text-ink-soft line-clamp-2">
                 {task.description}
               </p>
             )}

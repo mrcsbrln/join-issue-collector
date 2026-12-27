@@ -172,16 +172,16 @@ export default function KanbanBoard({
   }
 
   return (
-    <div className="lg:pl-14 lg:pr-8 lg:pt-[3vh]">
+    <div>
       {/* Mobile header: title + icon add button */}
       <div className="flex items-center justify-between mb-4 lg:hidden">
-        <h1 className="text-[47px] font-bold leading-[1.2] text-black">
+        <h1 className="text-page font-bold text-black">
           Board
         </h1>
         <button
           type="button"
           onClick={() => router.push("/add-task")}
-          className="size-[50px] flex items-center justify-center bg-navy rounded-[12px] hover:bg-blue transition-colors duration-100 border-0 cursor-pointer"
+          className="size-12 flex items-center justify-center bg-navy rounded-control hover:bg-blue transition-colors duration-100 border-0 cursor-pointer"
           aria-label="Add task"
         >
           <AddIcon />
@@ -189,44 +189,44 @@ export default function KanbanBoard({
       </div>
 
       {/* Mobile search */}
-      <div className="lg:hidden flex items-center gap-4 bg-white border border-muted rounded-[10px] px-4 py-2 mb-4 focus-within:border-navy transition-colors duration-100">
+      <div className="lg:hidden flex items-center gap-3 h-12 bg-white border border-border rounded-control px-4 mb-6 focus-within:border-blue transition-colors duration-100">
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Find Task"
-          className="flex-1 text-[16px] text-navy placeholder:text-muted bg-transparent outline-none"
+          className="flex-1 min-w-0 text-base text-navy placeholder:text-muted bg-transparent outline-none"
         />
         <SearchIcon />
       </div>
 
       {/* Desktop header: title + search + text button */}
-      <div className="hidden lg:flex items-center justify-between mb-12 gap-4">
-        <h1 className="text-[61px] font-bold leading-[1.2] text-black shrink-0">
+      <div className="hidden lg:flex items-center justify-between mb-section gap-6">
+        <h1 className="text-page font-bold text-black shrink-0">
           Board
         </h1>
         <div className="flex items-center gap-4 min-w-0 shrink">
-          <div className="flex items-center gap-4 bg-white border border-muted rounded-[10px] px-4 py-2 w-[312px] max-w-full focus-within:border-navy transition-colors duration-100 shrink min-w-0">
+          <div className="flex items-center gap-3 h-12 bg-white border border-border rounded-control px-4 w-80 max-w-full focus-within:border-blue transition-colors duration-100 shrink min-w-0">
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Find Task"
-              className="flex-1 text-[20px] text-navy placeholder:text-muted bg-transparent outline-none"
+              className="flex-1 min-w-0 text-base text-navy placeholder:text-muted bg-transparent outline-none"
             />
             <SearchIcon />
           </div>
           <button
             type="button"
             onClick={() => setModalStatus("triage")}
-            className="flex items-center gap-2 px-4 py-2 bg-navy text-white text-[20px] font-bold rounded-[10px] hover:bg-blue transition-colors duration-100 border-0 cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 h-12 pl-5 pr-4 bg-navy text-white text-base font-semibold rounded-control hover:bg-blue transition-colors duration-100 border-0 cursor-pointer whitespace-nowrap shrink-0"
           >
             Add task <AddIcon />
           </button>
         </div>
       </div>
 
-      <div className="lg:overflow-x-auto">
+      <div className="lg:overflow-x-auto lg:-mx-4 lg:px-4 lg:pb-8">
         <DragDropContext onDragEnd={onDragEnd}>
-          <div className="grid grid-cols-1 gap-4 lg:flex lg:flex-row lg:gap-6">
+          <div className="grid grid-cols-1 gap-8 lg:flex lg:flex-row lg:gap-4 2xl:gap-6">
             {COLUMN_ORDER.map((status) => (
               <KanbanColumn
                 key={status}
@@ -271,8 +271,8 @@ export default function KanbanBoard({
       <div
         className={`fixed bottom-8 right-8 z-[70] transition-all duration-300 ${showSuccess ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}
       >
-        <div className="bg-navy rounded-[20px] h-[74px] w-[326px] flex items-center justify-center gap-3 shadow-[0_0_2px_rgba(0,0,0,0.15)]">
-          <span className="text-white text-[20px]">Task added to board</span>
+        <div className="bg-navy rounded-[20px] h-14 px-6 flex items-center justify-center gap-3 shadow-raised">
+          <span className="text-white text-base font-medium">Task added to board</span>
           <BoardIcon />
         </div>
       </div>
