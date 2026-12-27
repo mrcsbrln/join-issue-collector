@@ -3,45 +3,81 @@
   "nodes": [
     {
       "parameters": {
-        "jsCode": "const { ImapFlow } = require('imapflow');\nconst uid = $('Loop Guard').first().json.uid;\n\nconst client = new ImapFlow({\n  host: 'mail.your-server.de',\n  port: 993,\n  secure: true,\n  auth: {\n    user: 'issue-collector@marcus-hartmann.net',\n    pass: $vars['IMAP_PASSWORD']\n  },\n  logger: false\n});\n\nawait client.connect();\nawait client.mailboxOpen('INBOX');\nawait client.messageMove([uid], 'erledigt', { uid: true });\nawait client.logout();\n\nreturn $input.all();"
+        "method": "POST",
+        "url": "https://join.marcus-hartmann.net/api/mails/move",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ uid: $('Loop Guard').first().json.attributes?.uid, folder: 'erledigt' }) }}",
+        "options": {}
       },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
       "position": [
         1136,
         480
       ],
       "id": "ab8733fb-0638-4621-b0cc-3797c795daa8",
       "name": "Move to Erledigt",
-      "onError": "continueErrorOutput"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Join API Key"
+        }
+      }
     },
     {
       "parameters": {
-        "jsCode": "const { ImapFlow } = require('imapflow');\nconst uid = $('Loop Guard').first().json.uid;\n\nconst client = new ImapFlow({\n  host: 'mail.your-server.de',\n  port: 993,\n  secure: true,\n  auth: {\n    user: 'issue-collector@marcus-hartmann.net',\n    pass: $vars['IMAP_PASSWORD']\n  },\n  logger: false\n});\n\nawait client.connect();\nawait client.mailboxOpen('INBOX');\nawait client.messageMove([uid], 'zu bearbeiten', { uid: true });\nawait client.logout();\n\nreturn $input.all();"
+        "method": "POST",
+        "url": "https://join.marcus-hartmann.net/api/mails/move",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ uid: $('Loop Guard').first().json.attributes?.uid, folder: 'zu bearbeiten' }) }}",
+        "options": {}
       },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
       "position": [
         1136,
         672
       ],
       "id": "55b20915-3980-4561-a933-91803dc1ea24",
       "name": "Move zu bearbeiten",
-      "onError": "continueErrorOutput"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Join API Key"
+        }
+      }
     },
     {
       "parameters": {
-        "jsCode": "const { ImapFlow } = require('imapflow');\nconst uid = $('Loop Guard').first().json.uid;\n\nconst client = new ImapFlow({\n  host: 'mail.your-server.de',\n  port: 993,\n  secure: true,\n  auth: {\n    user: 'issue-collector@marcus-hartmann.net',\n    pass: $vars['IMAP_PASSWORD']\n  },\n  logger: false\n});\n\nawait client.connect();\nawait client.mailboxOpen('INBOX');\nawait client.messageMove([uid], 'zu bearbeiten', { uid: true });\nawait client.logout();\n\nreturn $input.all();"
+        "method": "POST",
+        "url": "https://join.marcus-hartmann.net/api/mails/move",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ uid: $('Loop Guard').first().json.attributes?.uid, folder: 'zu bearbeiten' }) }}",
+        "options": {}
       },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
       "position": [
         176,
         272
       ],
       "id": "a07ad971-668b-4268-b4d3-973b44c50e78",
       "name": "Move zu bearbeiten Limit",
-      "onError": "continueErrorOutput"
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Join API Key"
+        }
+      }
     },
     {
       "parameters": {
@@ -91,7 +127,8 @@
           "id": "EzoF48HcgxSZmMxH",
           "name": "SMTP account"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -135,7 +172,8 @@
           "id": "EzoF48HcgxSZmMxH",
           "name": "SMTP account"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -177,7 +215,8 @@
           "id": "",
           "name": "Join API Key"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -233,7 +272,8 @@
         576
       ],
       "id": "b5bc5588-bbcc-480d-976b-de192de1777c",
-      "name": "Basic LLM Chain"
+      "name": "Basic LLM Chain",
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -246,7 +286,8 @@
         576
       ],
       "id": "560c89cb-5dc8-443b-b360-f3253785f9cd",
-      "name": "Parse LLM Response"
+      "name": "Parse LLM Response",
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -441,6 +482,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Move zu bearbeiten",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -457,6 +505,13 @@
     },
     "Send an Email": {
       "main": [
+        [
+          {
+            "node": "Move zu bearbeiten Limit",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Move zu bearbeiten Limit",
@@ -482,6 +537,13 @@
         [
           {
             "node": "If Limit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Claim Error Notice",
             "type": "main",
             "index": 0
           }
@@ -514,6 +576,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Claim Error Notice",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -522,6 +591,13 @@
         [
           {
             "node": "HTTP Post Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Claim Error Notice",
             "type": "main",
             "index": 0
           }

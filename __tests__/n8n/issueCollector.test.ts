@@ -125,3 +125,27 @@ describe("Automatic replies", () => {
     ]);
   });
 });
+
+describe("Filing the mail", () => {
+  it.each([
+    ["Move to Erledigt", "erledigt"],
+    ["Move zu bearbeiten", "zu bearbeiten"],
+    ["Move zu bearbeiten Limit", "zu bearbeiten"],
+  ])("%s moves the processed mail to %s", (name, folder) => {
+    const { url, jsonBody } = getNode(name).parameters;
+    expect(url).toMatch(/\/api\/mails\/move$/);
+    expect(jsonBody).toContain("json.attributes?.uid");
+    expect(jsonBody).toContain(`folder: '${folder}'`);
+  });
+
+  it.each(["Limit Check", "Basic LLM Chain", "Parse LLM Response"])(
+    "sends the error notice when %s fails",
+    (name) => {
+      expect(getNode(name).onError).toBe("continueErrorOutput");
+      expect(getSources("Claim Error Notice")).toContainEqual({
+        name,
+        output: 1,
+      });
+    },
+  );
+});

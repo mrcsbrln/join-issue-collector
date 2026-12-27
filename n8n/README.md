@@ -146,6 +146,20 @@ die App deployt. Ohne beides verschickt der Workflow keine Antworten.
 
 ---
 
+## Mails verschieben
+
+Am Ende verschiebt der Workflow jede Mail über `POST /api/mails/move`: nach `erledigt`,
+wenn ein Ticket entstanden ist, sonst nach `zu bearbeiten`. n8n selbst hat keinen Node
+dafür. Schlagen Limit Check, KI-Aufruf oder das Auslesen der Antwort fehl, bekommt der
+Absender einen Hinweis und die Mail landet ebenfalls in `zu bearbeiten`.
+
+Voraussetzung: Beide Ordner existieren im Postfach, und in der App ist `IMAP_PASSWORD`
+gesetzt. Wird das Passwort des Postfachs geändert, muss es an drei Stellen neu hinein:
+IMAP- und SMTP-Credential in n8n und `IMAP_PASSWORD` in der App. Sonst sperrt der
+Mailserver n8n nach mehreren Fehlversuchen vorübergehend aus.
+
+---
+
 ## Setup-Schritte
 
 1. Workflows aus diesem Verzeichnis in n8n importieren
