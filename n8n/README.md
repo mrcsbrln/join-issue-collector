@@ -5,9 +5,11 @@ Dieses Verzeichnis enthält die n8n-Workflow-JSONs für den KI-basierten Issue C
 ## Voraussetzungen
 
 - n8n-Instanz (self-hosted oder Cloud)
-- IMAP-Zugang zum Postfach `issue-collector@marcus-hartmann.net`
-- Anthropic API Key (Claude)
-- Join API Key (generieren und in Vercel als `JOIN_API_KEY` setzen)
+- Postfach `issue-collector@marcus-hartmann.net` mit IMAP- und SMTP-Zugang und den Ordnern
+  `erledigt` und `zu bearbeiten`
+- API Key für Mistral AI
+- Die Join-App ist deployt, und alle Migrationen aus `supabase/migrations` sind ausgeführt
+- Join API Key: mit `openssl rand -hex 32` erzeugen und in Vercel als `JOIN_API_KEY` setzen
 
 ## Workflows
 
@@ -16,56 +18,26 @@ Dieses Verzeichnis enthält die n8n-Workflow-JSONs für den KI-basierten Issue C
 **Ablauf:**
 
 ```
-IMAP Trigger
-  └─ Tageszähler prüfen (Static Data oder Google Sheet)
-       ├─ ≥ 10/Tag → Limit-Mail an Absender → E-Mail nach "zu bearbeiten" → Stop
-       └─ < 10/Tag
-            └─ Claude AI Node (Message Parser)
-                 └─ HTTP Request: POST https://join-ai.vercel.app/api/tasks
-                      ├─ Erfolg → Zähler +1 → Bestätigungsmail → E-Mail nach "erledigt"
-                      └─ Fehler → E-Mail nach "zu bearbeiten" → Fehler-Benachrichtigung
+Email Trigger (IMAP)
+  └─ Loop Guard: automatische Mails verwerfen
+       └─ Limit Check: POST /api/daily-limit
+            ├─ Limit erreicht → Limit-Mail → "zu bearbeiten"
+            └─ Platz frei
+                 └─ Basic LLM Chain (Mistral, mistral-small-latest)
+                      └─ Parse LLM Response
+                           └─ POST /api/tasks
+                                ├─ Erfolg → Bestätigung mit Ticketnummer → "erledigt"
+                                └─ Fehler → Fehler-Mail → "zu bearbeiten"
 ```
 
-**Claude Prompt (AI Node):**
+Vor jeder Antwortmail prüft `POST /api/auto-replies` die Limits (siehe unten).
 
-```
-Du bist ein Assistent, der E-Mails in strukturierte Tickets umwandelt.
-Analysiere diese E-Mail und antworte NUR mit einem validen JSON-Objekt (kein Markdown):
+**KI-Prompt:** steht im Node „Basic LLM Chain“. Die KI liefert Titel, Beschreibung,
+Kategorie, Priorität, Fälligkeitsdatum und Unteraufgaben als JSON. Den Hinweis „Dieses
+Ticket wurde KI-generiert“ ergänzt die App.
 
-{
-  "title": "Prägnanter Titel (max 60 Zeichen)",
-  "description": "Vollständige Beschreibung des Anliegens",
-  "category": "Technical Task" oder "User Story",
-  "priority": "urgent" | "medium" | "low",
-  "due_date": "YYYY-MM-DD" oder null
-}
-
-Bestimme priority nach diesen Regeln:
-- urgent: Wörter wie "dringend", "kritisch", "sofort", "asap", "urgent", "critical"
-- low: Wörter wie "irgendwann", "nice to have", "optional", "low priority"
-- medium: alles andere
-
-E-Mail Betreff: {{ $json.subject }}
-E-Mail Body: {{ $json.text }}
-E-Mail Absender: {{ $json.from.value[0].address }}
-```
-
-**HTTP Request Node (POST /api/tasks):**
-
-- URL: `https://join-ai.vercel.app/api/tasks`
-- Method: POST
-- Header: `x-api-key: {{ $env.JOIN_API_KEY }}`
-- Body (JSON):
-  ```json
-  {
-    "title": "{{ $json.title }}",
-    "description": "{{ $json.description }}",
-    "category": "{{ $json.category }}",
-    "priority": "{{ $json.priority }}",
-    "due_date": "{{ $json.due_date }}",
-    "creator_email": "{{ $('IMAP Trigger').item.json.from.value[0].address }}"
-  }
-  ```
+**Bekannte Grenze:** Holt n8n mehrere Mails in einem Lauf ab, entsteht nur aus der ersten
+ein Ticket. Die übrigen bleiben im Posteingang.
 
 ---
 
@@ -162,9 +134,14 @@ Mailserver n8n nach mehreren Fehlversuchen vorübergehend aus.
 
 ## Setup-Schritte
 
-1. Workflows aus diesem Verzeichnis in n8n importieren
-2. IMAP-Credentials für `issue-collector@marcus-hartmann.net` konfigurieren
-3. Anthropic API Key als n8n Credential anlegen
-4. `JOIN_API_KEY` als n8n Environment Variable setzen
-5. In Workflow 2 den Platzhalter im Webhook-Pfad ersetzen, dann die Production URL kopieren → in der App als `N8N_STATUS_WEBHOOK_URL` eintragen
-6. Beide Workflows aktivieren
+1. Beide Workflows aus diesem Verzeichnis in n8n importieren
+2. Credentials in n8n anlegen und in den Nodes auswählen:
+   - **IMAP** für das Postfach (Port 993, SSL/TLS an)
+   - **SMTP** für das Postfach (Port 587, SSL/TLS aus, die Verbindung nutzt STARTTLS)
+   - **Mistral Cloud** mit dem API Key
+   - **Header Auth** mit dem Namen `x-api-key` und dem Wert von `JOIN_API_KEY`
+3. In der App `IMAP_PASSWORD` setzen
+4. In Workflow 2 den Platzhalter im Webhook-Pfad ersetzen, dann die Production URL
+   kopieren und in der App als `N8N_STATUS_WEBHOOK_URL` eintragen
+5. Die App neu deployen, damit die Variablen gelten
+6. Beide Workflows veröffentlichen
